@@ -22,7 +22,8 @@ import type {
   TerritorySearchOptions,
   TerritorySearchResult,
 } from '../../types';
-import type { ApiResponse } from './api-response';
+import type { ApiReceipt, ApiResponse } from './api-response';
+import type { CorrectionReceipt, CorrectionRequest } from './correction';
 
 type Reply<Data> = Promise<ApiResponse<Data>>;
 
@@ -51,4 +52,6 @@ export interface SamakakaClient {
   listDocumentFormats(): Reply<DocumentFormat[]>;
   listSources(): Reply<Source[]>;
   getSource(id: string): Reply<Source>;
+  /** Sends an error in the data to be reviewed. Do not write personal data in it. */
+  createCorrection(correction: CorrectionRequest): Promise<ApiReceipt<CorrectionReceipt>>;
 }

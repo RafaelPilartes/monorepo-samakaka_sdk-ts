@@ -1,5 +1,5 @@
 import { ApiError } from './api-error';
-import type { ApiErrorDetail, ApiResponse } from './types';
+import type { ApiErrorDetail, ApiReceipt } from './types';
 
 interface ErrorBody {
   error: {
@@ -18,8 +18,12 @@ function isErrorBody(body: unknown): body is ErrorBody {
   return isObject(body) && isObject(body.error) && typeof body.error.code === 'string';
 }
 
-function isSuccessBody(body: unknown): body is ApiResponse<unknown> {
-  return isObject(body) && 'data' in body && isObject(body.meta);
+function isReceipt(body: unknown): body is ApiReceipt<unknown> {
+  return isObject(body) && 'data' in body;
+}
+
+function hasMeta(body: object): boolean {
+  return 'meta' in body && isObject(body.meta);
 }
 
 function parseJson(text: string): unknown {
@@ -37,10 +41,13 @@ function readRetryAfter(response: Response): number | null {
 }
 
 /** Returns the body of a success and throws an `ApiError` for anything else. */
-export async function readResponse(response: Response): Promise<ApiResponse<unknown>> {
+export async function readResponse(
+  response: Response,
+  needsMeta: boolean,
+): Promise<ApiReceipt<unknown>> {
   const { ok, status } = response;
   const body = parseJson(await response.text());
-  if (ok && isSuccessBody(body)) return body;
+  if (ok && isReceipt(body) && (!needsMeta || hasMeta(body))) return body;
 
   const retryAfterSeconds = readRetryAfter(response);
   if (ok || !isErrorBody(body)) {

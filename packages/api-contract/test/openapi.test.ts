@@ -48,6 +48,20 @@ describe('operations', () => {
   });
 });
 
+describe('corrections', () => {
+  const report = { path: '/v1/banks', suggestion: 'x', evidenceUrl: 'https://www.bna.ao/' };
+
+  it.each([
+    [{ ...report, evidenceUrl: 'javascript:alert(1)' }],
+    [{ ...report, evidenceUrl: 'https://' }],
+    [{ ...report, email: 'someone@example.com' }],
+    [{ ...report, path: '/admin' }],
+  ])('cannot be %j', (request) => {
+    expect(schemaMismatches('CorrectionRequest', report)).toEqual([]);
+    expect(schemaErrors('#/components/schemas/CorrectionRequest', request)).not.toEqual([]);
+  });
+});
+
 describe('examples', () => {
   const schemas = Object.entries(contract.components.schemas).flatMap(([name, { examples = [] }]) =>
     examples.map((example) => ({ name, example })),

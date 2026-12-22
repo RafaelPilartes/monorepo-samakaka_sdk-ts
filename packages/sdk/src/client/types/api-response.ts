@@ -4,7 +4,11 @@ export interface DatasetMeta {
   sourceIds: string[];
 }
 
-export interface ApiResponse<Data> {
+/** Answer to something that was sent, which has no sources to show. */
+export interface ApiReceipt<Data> {
   data: Data;
+}
+
+export interface ApiResponse<Data> extends ApiReceipt<Data> {
   meta: DatasetMeta;
 }

@@ -1477,7 +1477,6 @@ paths:
       tags:
         - Corrections
       summary: Report an error in the data
-      x-stability: draft
       requestBody:
         required: true
         content:
@@ -2569,7 +2568,9 @@ components:
           type: string
           description: Official text or page that proves it.
           format: uri
+          pattern: ^https?://[^/\s]+
           maxLength: 500
+      additionalProperties: false
       description: 'Has no contact field on purpose: no personal data is collected.'
     CorrectionReceipt:
       type: object

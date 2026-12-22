@@ -1,4 +1,4 @@
-import { contract } from '@samakaka-sdk/api-contract';
+import { contract, schemaMismatches } from '@samakaka-sdk/api-contract';
 import { describe, expect, it, vi } from 'vitest';
 
 import * as sdk from '../src';
@@ -29,6 +29,13 @@ async function catchError(promise: Promise<unknown>): Promise<ApiError> {
   if (!(error instanceof ApiError)) throw new Error('Expected an ApiError');
   return error;
 }
+
+const correction = {
+  path: '/v1/banks/BAI',
+  field: 'name',
+  suggestion: 'Banco Angolano de Investimentos, S.A.',
+  evidenceUrl: 'https://www.bna.ao/',
+};
 
 /** Each method with every argument it takes, and the URL the contract gives it. */
 const calls: Record<
@@ -96,6 +103,7 @@ const calls: Record<
   listDocumentFormats: [(client) => client.listDocumentFormats(), '/v1/document-formats', ''],
   listSources: [(client) => client.listSources(), '/v1/sources', ''],
   getSource: [(client) => client.getSource('lei-14-25'), '/v1/sources/{id}', ''],
+  createCorrection: [(client) => client.createCorrection(correction), '/v1/corrections', ''],
 };
 
 describe('requests', () => {
@@ -122,6 +130,28 @@ describe('requests', () => {
       $ref === '#/components/parameters/OnDate' ? 'onDate' : name,
     );
     expect([...url.searchParams.keys()].filter((name) => !documented.includes(name))).toEqual([]);
+  });
+
+  it('only send a body with a correction', async () => {
+    const receipt = { data: { id: '01' } };
+    const { client, fetchStub } = setUp(() => Response.json(receipt, { status: 202 }), {
+      apiKey: 'test-key',
+    });
+    expect(await client.createCorrection(correction)).toEqual(receipt);
+    const options = fetchStub.mock.calls[0]?.[1];
+    expect(options?.method).toBe('POST');
+    expect(Object.fromEntries(new Headers(options?.headers))).toEqual({
+      accept: 'application/json',
+      authorization: 'Bearer test-key',
+      'content-type': 'application/json',
+    });
+    const body = JSON.parse(options?.body as string) as unknown;
+    expect(body).toEqual(correction);
+    expect(schemaMismatches('CorrectionRequest', body)).toEqual([]);
+
+    const query = setUp(() => Response.json(success));
+    await query.client.listBanks();
+    expect(query.fetchStub.mock.calls[0]?.[1]).not.toHaveProperty('body');
   });
 
   it('send the key only when there is one', async () => {
@@ -176,6 +206,7 @@ describe('failures', () => {
   it.each([
     ['an HTML page from a proxy', () => new Response('<html>', { status: 502 }), 502],
     ['a success without data', () => Response.json({}), 200],
+    ['data without its sources', () => Response.json({ data: [] }), 200],
     ['a success that is not JSON', () => new Response('ok'), 200],
   ])('report %s as an invalid response', async (_name, respond, status) => {
     const { client } = setUp(respond);
