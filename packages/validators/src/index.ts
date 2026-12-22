@@ -1,0 +1,11 @@
+export { validateBi } from './bi/validate-bi';
+export { formatIban } from './iban/format-iban';
+export { validateIban } from './iban/validate-iban';
+export { errorMessagesPt } from './messages/error-messages-pt';
+export { validateNba } from './nba/validate-nba';
+export { validateNif } from './nif/validate-nif';
+export { computeMrzCheckDigit } from './passport/compute-mrz-check-digit';
+export { validatePassportMrz } from './passport/validate-passport-mrz';
+export { formatPhone } from './phone/format-phone';
+export { validatePhone } from './phone/validate-phone';
+export * from './types';

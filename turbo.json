@@ -10,8 +10,12 @@
       "cache": false,
       "persistent": true
     },
-    "typecheck": {},
-    "lint": {},
+    "typecheck": {
+      "dependsOn": ["^build"]
+    },
+    "lint": {
+      "dependsOn": ["^build"]
+    },
     "test": {
       "dependsOn": ["build"]
     },

@@ -270,6 +270,10 @@ importers:
         version: 6.0.3
 
   packages/validators:
+    dependencies:
+      '@samakaka-sdk/data':
+        specifier: workspace:*
+        version: link:../data
     devDependencies:
       '@samakaka-sdk/config':
         specifier: workspace:*
