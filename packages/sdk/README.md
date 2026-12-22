@@ -1,6 +1,8 @@
 # samakaka
 
-Open data about Angola and offline validators for TypeScript and JavaScript. No network calls and no runtime dependencies.
+Angola in your code: provinces and municipalities, holidays, income tax, banks, and validators for IBAN, NIF, BI and phone numbers. Every dataset cites the law or the official page it comes from.
+
+Everything runs offline: the package never sends the documents or salaries you check anywhere. There are no runtime dependencies.
 
 ## Installation
 
@@ -8,7 +10,7 @@ Open data about Angola and offline validators for TypeScript and JavaScript. No 
 npm i samakaka
 ```
 
-Works with ES modules and CommonJS, and includes its own types.
+Works in Node 22 or later and in the browser, with ES modules and CommonJS, and includes its own types. Bundlers keep only what you import: `validateIban` adds about 2 kB to a page, and the whole package about 24 kB (minified and gzipped).
 
 ## Examples
 
@@ -72,6 +74,7 @@ errors.map((code) => errorMessagesPt[code]);
 - A validator checks the format and the check digits. It cannot tell whether an account, a document or a phone number exists.
 - `formatStatus` is `confirmed` when the format comes from an official text and `observed` when it is only known from use.
 - Holidays cover 2019 to ten years from now. Functions that return a plain value throw a `RangeError` for an invalid date or an unsupported year.
+- The data comes inside the package. When a law changes, you get the new values by updating to a new version.
 - Days with only the afternoon off, such as 24 and 31 December, count as business days.
 
 ## Sources
@@ -85,6 +88,10 @@ getSource('lei-14-25')?.title; // 'Lei n.º 14/25, de 30 de Dezembro (OGE 2026)'
 ```
 
 The full list, in Portuguese, is in [sources.md](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/blob/main/packages/data/sources.md). This package is not an official service and does not replace the published law.
+
+## Corrections
+
+If something is wrong or missing, open an issue or a pull request in the [repository](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts) with a link to the law or official page that shows it.
 
 ## License
 
