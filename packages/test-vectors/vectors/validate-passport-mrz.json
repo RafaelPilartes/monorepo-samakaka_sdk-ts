@@ -1,0 +1,24 @@
+{
+  "dataset": "validate-passport-mrz",
+  "function": "validatePassportMrz",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "icao-9303"
+  ],
+  "count": 12,
+  "items": [
+    {"id": "valid", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<<6"}, "expected": {"isValid": true, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<<6", "errors": [], "formatStatus": "confirmed", "issuingState": "AGO", "documentNumber": "N0000000", "birthDate": "1990-01-01", "expiryDate": "2030-12-31"}},
+    {"id": "zero-optional-check-digit", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<06"}, "expected": {"isValid": true, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<06", "errors": []}},
+    {"id": "leap-day-birth", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO2002293M3012316<<<<<<<<<<<<<<<2"}, "expected": {"isValid": true, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO2002293M3012316<<<<<<<<<<<<<<<2", "errors": [], "birthDate": "2020-02-29"}},
+    {"id": "birth-after-expiry-century", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO3101012M3012316<<<<<<<<<<<<<<<2"}, "expected": {"isValid": true, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO3101012M3012316<<<<<<<<<<<<<<<2", "errors": [], "birthDate": "1931-01-01"}, "note": "The latest century that puts the birth before the expiry"},
+    {"id": "empty", "input": {"line1": "", "line2": ""}, "expected": {"isValid": false, "normalized": "", "errors": ["empty"], "issuingState": null, "documentNumber": null, "birthDate": null, "expiryDate": null}},
+    {"id": "missing-line", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": ""}, "expected": {"isValid": false, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "errors": ["invalid_length"], "issuingState": null, "documentNumber": null, "birthDate": null, "expiryDate": null}},
+    {"id": "not-a-passport", "input": {"line1": "V<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<<6"}, "expected": {"isValid": false, "normalized": "V<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<<6", "errors": ["unknown_format"]}},
+    {"id": "symbol", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9001011*3012316<<<<<<<<<<<<<<<6"}, "expected": {"isValid": false, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9001011*3012316<<<<<<<<<<<<<<<6", "errors": ["invalid_characters"]}},
+    {"id": "wrong-number-check-digit", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<2AGO9001011M3012316<<<<<<<<<<<<<<<6"}, "expected": {"isValid": false, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<2AGO9001011M3012316<<<<<<<<<<<<<<<6", "errors": ["invalid_checksum"]}},
+    {"id": "wrong-composite-check-digit", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<<7"}, "expected": {"isValid": false, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9001011M3012316<<<<<<<<<<<<<<<7", "errors": ["invalid_checksum"]}},
+    {"id": "birth-day-that-does-not-exist", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9002306M3012316<<<<<<<<<<<<<<<0"}, "expected": {"isValid": false, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9002306M3012316<<<<<<<<<<<<<<<0", "errors": ["invalid_date"], "birthDate": null}},
+    {"id": "expiry-month-that-does-not-exist", "input": {"line1": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<", "line2": "N0000000<1AGO9001011M3013014<<<<<<<<<<<<<<<4"}, "expected": {"isValid": false, "normalized": "P<AGOEXEMPLO<<TESTE<SINTETICO<<<<<<<<<<<<<<<N0000000<1AGO9001011M3013014<<<<<<<<<<<<<<<4", "errors": ["invalid_date"], "expiryDate": null}}
+  ]
+}

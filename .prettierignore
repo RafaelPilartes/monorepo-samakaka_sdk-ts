@@ -1,3 +1,4 @@
 pnpm-lock.yaml
 packages/data/src/**/*.json
 packages/data/sources.md
+packages/test-vectors/vectors/

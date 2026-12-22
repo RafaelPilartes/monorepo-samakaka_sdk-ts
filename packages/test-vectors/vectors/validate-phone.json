@@ -1,0 +1,25 @@
+{
+  "dataset": "validate-phone",
+  "function": "validatePhone",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "dp-181-19"
+  ],
+  "count": 13,
+  "items": [
+    {"id": "national", "input": {"input": "923 000 000"}, "expected": {"isValid": true, "normalized": "923000000", "errors": [], "formatStatus": "confirmed", "e164": "+244923000000", "nationalNumber": "923000000", "prefix": "92", "originalOperator": "Unitel"}},
+    {"id": "plus-244", "input": {"input": "+244923000000"}, "expected": {"isValid": true, "normalized": "923000000", "errors": [], "formatStatus": "confirmed", "e164": "+244923000000", "nationalNumber": "923000000", "prefix": "92", "originalOperator": "Unitel"}},
+    {"id": "zero-zero-244", "input": {"input": "00244 923000000"}, "expected": {"isValid": true, "normalized": "923000000", "errors": [], "formatStatus": "confirmed", "e164": "+244923000000", "nationalNumber": "923000000", "prefix": "92", "originalOperator": "Unitel"}},
+    {"id": "prefix-91", "input": {"input": "910000000"}, "expected": {"isValid": true, "normalized": "910000000", "errors": [], "prefix": "91", "originalOperator": "Movicel"}},
+    {"id": "prefix-93", "input": {"input": "930000000"}, "expected": {"isValid": true, "normalized": "930000000", "errors": [], "prefix": "93", "originalOperator": "Unitel"}},
+    {"id": "prefix-94", "input": {"input": "940000000"}, "expected": {"isValid": true, "normalized": "940000000", "errors": [], "prefix": "94", "originalOperator": "Unitel"}},
+    {"id": "prefix-99", "input": {"input": "990000000"}, "expected": {"isValid": true, "normalized": "990000000", "errors": [], "prefix": "99", "originalOperator": "Movicel"}},
+    {"id": "empty", "input": {"input": ""}, "expected": {"isValid": false, "normalized": "", "errors": ["empty"]}},
+    {"id": "unassigned-prefix", "input": {"input": "953000000"}, "expected": {"isValid": false, "normalized": "953000000", "errors": ["invalid_prefix"], "e164": null, "originalOperator": null}},
+    {"id": "landline", "input": {"input": "222000000"}, "expected": {"isValid": false, "normalized": "222000000", "errors": ["invalid_prefix"]}},
+    {"id": "too-short", "input": {"input": "92300000"}, "expected": {"isValid": false, "normalized": "92300000", "errors": ["invalid_length"]}},
+    {"id": "letter", "input": {"input": "92300000A"}, "expected": {"isValid": false, "normalized": "92300000A", "errors": ["invalid_characters"]}},
+    {"id": "foreign-country", "input": {"input": "+351 923 000 000"}, "expected": {"isValid": false, "normalized": "+351923000000", "errors": ["invalid_country"]}}
+  ]
+}

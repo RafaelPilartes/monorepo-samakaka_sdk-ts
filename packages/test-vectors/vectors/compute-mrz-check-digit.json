@@ -1,0 +1,16 @@
+{
+  "dataset": "compute-mrz-check-digit",
+  "function": "computeMrzCheckDigit",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "icao-9303"
+  ],
+  "count": 4,
+  "items": [
+    {"id": "icao-date", "input": {"value": "520727"}, "expected": 3, "note": "Worked example of ICAO 9303 part 3"},
+    {"id": "icao-number", "input": {"value": "AB2134<<<"}, "expected": 5, "note": "Worked example of ICAO 9303 part 3"},
+    {"id": "fillers", "input": {"value": "<<<<<<"}, "expected": 0},
+    {"id": "empty", "input": {"value": ""}, "expected": 0}
+  ]
+}

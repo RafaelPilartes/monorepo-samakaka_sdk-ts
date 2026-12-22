@@ -1,0 +1,24 @@
+{
+  "dataset": "validate-nif",
+  "function": "validateNif",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "dp-245-21",
+    "lei-3-21"
+  ],
+  "count": 11,
+  "items": [
+    {"id": "person", "input": {"input": "000000000 la 000"}, "expected": {"isValid": true, "normalized": "000000000LA000", "errors": [], "formatStatus": "confirmed", "kind": "person"}},
+    {"id": "company", "input": {"input": "5000000000"}, "expected": {"isValid": true, "normalized": "5000000000", "errors": [], "formatStatus": "observed", "kind": "company"}},
+    {"id": "person-as-person", "input": {"input": "000000000LA000", "kind": "person"}, "expected": {"isValid": true, "normalized": "000000000LA000", "errors": [], "kind": "person"}},
+    {"id": "company-as-company", "input": {"input": "5000000000", "kind": "company"}, "expected": {"isValid": true, "normalized": "5000000000", "errors": [], "kind": "company"}},
+    {"id": "company-as-person", "input": {"input": "5000000000", "kind": "person"}, "expected": {"isValid": false, "normalized": "5000000000", "errors": ["invalid_length"], "kind": null}},
+    {"id": "person-as-company", "input": {"input": "000000000LA000", "kind": "company"}, "expected": {"isValid": false, "normalized": "000000000LA000", "errors": ["invalid_length"], "kind": null}},
+    {"id": "empty", "input": {"input": ""}, "expected": {"isValid": false, "normalized": "", "errors": ["empty"], "kind": null}},
+    {"id": "too-short", "input": {"input": "123"}, "expected": {"isValid": false, "normalized": "123", "errors": ["invalid_length"]}},
+    {"id": "unknown-company-series", "input": {"input": "4000000000"}, "expected": {"isValid": false, "normalized": "4000000000", "errors": ["unknown_format"]}},
+    {"id": "letter-in-company", "input": {"input": "5A00000000"}, "expected": {"isValid": false, "normalized": "5A00000000", "errors": ["invalid_characters"]}},
+    {"id": "letter-in-person-number", "input": {"input": "A00000000LA000"}, "expected": {"isValid": false, "normalized": "A00000000LA000", "errors": ["invalid_characters"]}}
+  ]
+}

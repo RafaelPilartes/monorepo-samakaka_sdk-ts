@@ -1,0 +1,16 @@
+{
+  "dataset": "format-phone",
+  "function": "formatPhone",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "dp-181-19"
+  ],
+  "count": 4,
+  "items": [
+    {"id": "e164", "input": {"input": "923 000 000", "style": "e164"}, "expected": "+244923000000"},
+    {"id": "national", "input": {"input": "+244923000000", "style": "national"}, "expected": "923 000 000"},
+    {"id": "international", "input": {"input": "00244923000000", "style": "international"}, "expected": "+244 923 000 000"},
+    {"id": "invalid", "input": {"input": "953 000 000", "style": "international"}, "expected": "953000000", "note": "An invalid number is only normalized"}
+  ]
+}

@@ -5,8 +5,7 @@
   "license": "MIT",
   "type": "module",
   "description": "Shared test cases for the future Python and PHP packages",
-  "devDependencies": {
-    "@samakaka-sdk/config": "workspace:*",
-    "typescript": "6.0.3"
-  }
+  "files": [
+    "vectors"
+  ]
 }

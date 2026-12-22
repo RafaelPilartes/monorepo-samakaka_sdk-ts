@@ -1,0 +1,41 @@
+{
+  "dataset": "validate-nba",
+  "function": "validateNba",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "aviso-bna-6-15",
+    "bna-ifa-2026-09"
+  ],
+  "count": 28,
+  "items": [
+    {"id": "unknown-bank", "input": {"input": "999900000000000000182"}, "expected": {"isValid": true, "normalized": "999900000000000000182", "errors": [], "formatStatus": "confirmed", "bankCode": "9999", "bank": null}},
+    {"id": "separators", "input": {"input": "9999.0000.00000000001 82"}, "expected": {"isValid": true, "normalized": "999900000000000000182", "errors": []}},
+    {"id": "bank-access", "input": {"input": "005800001234567890162"}, "expected": {"isValid": true, "normalized": "005800001234567890162", "errors": [], "bankCode": "0058", "bank": {"code": "ACCESS"}}},
+    {"id": "bank-abo", "input": {"input": "007200001234567890115"}, "expected": {"isValid": true, "normalized": "007200001234567890115", "errors": [], "bankCode": "0072", "bank": {"code": "ABO"}}},
+    {"id": "bank-bai", "input": {"input": "004000001234567890167"}, "expected": {"isValid": true, "normalized": "004000001234567890167", "errors": [], "bankCode": "0040", "bank": {"code": "BAI"}}},
+    {"id": "bank-bca", "input": {"input": "004300001234567890150"}, "expected": {"isValid": true, "normalized": "004300001234567890150", "errors": [], "bankCode": "0043", "bank": {"code": "BCA"}}},
+    {"id": "bank-bcga", "input": {"input": "000400001234567890177"}, "expected": {"isValid": true, "normalized": "000400001234567890177", "errors": [], "bankCode": "0004", "bank": {"code": "BCGA"}}},
+    {"id": "bank-bch", "input": {"input": "005900001234567890124"}, "expected": {"isValid": true, "normalized": "005900001234567890124", "errors": [], "bankCode": "0059", "bank": {"code": "BCH"}}},
+    {"id": "bank-bci", "input": {"input": "000500001234567890139"}, "expected": {"isValid": true, "normalized": "000500001234567890139", "errors": [], "bankCode": "0005", "bank": {"code": "BCI"}}},
+    {"id": "bank-bcs", "input": {"input": "007000001234567890191"}, "expected": {"isValid": true, "normalized": "007000001234567890191", "errors": [], "bankCode": "0070", "bank": {"code": "BCS"}}},
+    {"id": "bank-bda", "input": {"input": "005400001234567890120"}, "expected": {"isValid": true, "normalized": "005400001234567890120", "errors": [], "bankCode": "0054", "bank": {"code": "BDA"}}},
+    {"id": "bank-be", "input": {"input": "004500001234567890171"}, "expected": {"isValid": true, "normalized": "004500001234567890171", "errors": [], "bankCode": "0045", "bank": {"code": "BE"}}},
+    {"id": "bank-bfa", "input": {"input": "000600001234567890198"}, "expected": {"isValid": true, "normalized": "000600001234567890198", "errors": [], "bankCode": "0006", "bank": {"code": "BFA"}}},
+    {"id": "bank-bic", "input": {"input": "005100001234567890137"}, "expected": {"isValid": true, "normalized": "005100001234567890137", "errors": [], "bankCode": "0051", "bank": {"code": "BIC"}}},
+    {"id": "bank-bir", "input": {"input": "006700001234567890111"}, "expected": {"isValid": true, "normalized": "006700001234567890111", "errors": [], "bankCode": "0067", "bank": {"code": "BIR"}}},
+    {"id": "bank-keve", "input": {"input": "004700001234567890192"}, "expected": {"isValid": true, "normalized": "004700001234567890192", "errors": [], "bankCode": "0047", "bank": {"code": "KEVE"}}},
+    {"id": "bank-bma", "input": {"input": "005500001234567890179"}, "expected": {"isValid": true, "normalized": "005500001234567890179", "errors": [], "bankCode": "0055", "bank": {"code": "BMA"}}},
+    {"id": "bank-bni", "input": {"input": "005200001234567890196"}, "expected": {"isValid": true, "normalized": "005200001234567890196", "errors": [], "bankCode": "0052", "bank": {"code": "BNI"}}},
+    {"id": "bank-boclb", "input": {"input": "007100001234567890153"}, "expected": {"isValid": true, "normalized": "007100001234567890153", "errors": [], "bankCode": "0071", "bank": {"code": "BOCLB"}}},
+    {"id": "bank-bpc", "input": {"input": "001000001234567890143"}, "expected": {"isValid": true, "normalized": "001000001234567890143", "errors": [], "bankCode": "0010", "bank": {"code": "BPC"}}},
+    {"id": "bank-bsol", "input": {"input": "004400001234567890112"}, "expected": {"isValid": true, "normalized": "004400001234567890112", "errors": [], "bankCode": "0044", "bank": {"code": "BSOL"}}},
+    {"id": "bank-bvb", "input": {"input": "006200001234567890107"}, "expected": {"isValid": true, "normalized": "006200001234567890107", "errors": [], "bankCode": "0062", "bank": {"code": "BVB"}}},
+    {"id": "bank-sba", "input": {"input": "006000001234567890183"}, "expected": {"isValid": true, "normalized": "006000001234567890183", "errors": [], "bankCode": "0060", "bank": {"code": "SBA"}}},
+    {"id": "bank-yetu", "input": {"input": "006600001234567890149"}, "expected": {"isValid": true, "normalized": "006600001234567890149", "errors": [], "bankCode": "0066", "bank": {"code": "YETU"}}},
+    {"id": "empty", "input": {"input": ""}, "expected": {"isValid": false, "normalized": "", "errors": ["empty"]}},
+    {"id": "too-short", "input": {"input": "99990000000000000018"}, "expected": {"isValid": false, "normalized": "99990000000000000018", "errors": ["invalid_length"]}},
+    {"id": "letter", "input": {"input": "99990000000000000018A"}, "expected": {"isValid": false, "normalized": "99990000000000000018A", "errors": ["invalid_characters"]}},
+    {"id": "changed-digit", "input": {"input": "999900000000000000183"}, "expected": {"isValid": false, "normalized": "999900000000000000183", "errors": ["invalid_checksum"]}}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": "validate-bi",
+  "function": "validateBi",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-3-21"
+  ],
+  "count": 5,
+  "items": [
+    {"id": "valid", "input": {"input": "000000000 la-000"}, "expected": {"isValid": true, "normalized": "000000000LA000", "errors": [], "formatStatus": "confirmed"}},
+    {"id": "empty", "input": {"input": ""}, "expected": {"isValid": false, "normalized": "", "errors": ["empty"]}},
+    {"id": "too-short", "input": {"input": "000000000LA00"}, "expected": {"isValid": false, "normalized": "000000000LA00", "errors": ["invalid_length"]}},
+    {"id": "letter-at-the-end", "input": {"input": "000000000LA00X"}, "expected": {"isValid": false, "normalized": "000000000LA00X", "errors": ["invalid_characters"]}},
+    {"id": "symbol", "input": {"input": "000000000L#000"}, "expected": {"isValid": false, "normalized": "000000000L#000", "errors": ["invalid_characters"]}}
+  ]
+}
