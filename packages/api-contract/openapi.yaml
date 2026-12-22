@@ -1,0 +1,2640 @@
+openapi: 3.1.1
+info:
+  title: Samakaka API
+  version: 1.0.0-draft
+  description: |-
+    Open data about Angola, each item with its legal source.
+
+    Clients must ignore fields and accept enum values they do not know. Operations marked `x-stability: draft` may still change in any way.
+  license:
+    name: MIT
+    identifier: MIT
+servers:
+  - url: /
+    description: Every path already includes the version.
+security:
+  - {}
+  - apiKey: []
+tags:
+  - name: Territory
+  - name: Holidays
+  - name: Taxes
+  - name: Banks
+  - name: Reference
+  - name: Sources
+  - name: Exchange rates
+  - name: Indicators
+  - name: Securities
+  - name: Corrections
+paths:
+  /v1/provinces:
+    get:
+      operationId: listProvinces
+      tags:
+        - Territory
+      summary: All provinces
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Province'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/provinces/{code}:
+    get:
+      operationId: getProvince
+      tags:
+        - Territory
+      summary: One province
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/ProvinceCode'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Province'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/municipalities:
+    get:
+      operationId: listMunicipalities
+      tags:
+        - Territory
+      summary: Municipalities, of the country or of a province
+      parameters:
+        - name: provinceCode
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/ProvinceCode'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Municipality'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/municipalities/{code}:
+    get:
+      operationId: getMunicipality
+      tags:
+        - Territory
+      summary: One municipality
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/MunicipalityCode'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Municipality'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/communes:
+    get:
+      operationId: listCommunes
+      tags:
+        - Territory
+      summary: Communes, of the country or of a municipality
+      parameters:
+        - name: municipalityCode
+          in: query
+          required: false
+          schema:
+            $ref: '#/components/schemas/MunicipalityCode'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Commune'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/communes/{code}:
+    get:
+      operationId: getCommune
+      tags:
+        - Territory
+      summary: One commune
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/CommuneCode'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Commune'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/territory/search:
+    get:
+      operationId: searchTerritory
+      tags:
+        - Territory
+      summary: Search by name, ignoring case and accents
+      parameters:
+        - name: query
+          in: query
+          required: true
+          schema:
+            type: string
+            minLength: 1
+            maxLength: 100
+        - name: kinds
+          in: query
+          required: false
+          description: Separated by commas. All kinds by default.
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/TerritoryKind'
+            minItems: 1
+          style: form
+          explode: false
+        - name: limit
+          in: query
+          required: false
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 50
+            default: 20
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/TerritorySearchResult'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/territory/{code}/chain:
+    get:
+      operationId: getTerritoryChain
+      tags:
+        - Territory
+      summary: A unit and everything above it
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            $ref: '#/components/schemas/TerritoryCode'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/TerritoryChain'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/holidays/{year}:
+    get:
+      operationId: listHolidays
+      tags:
+        - Holidays
+      summary: Holidays, bridges and work suspensions of a year
+      parameters:
+        - name: year
+          in: path
+          required: true
+          description: From 2019 to ten years from now.
+          schema:
+            type: integer
+        - name: include
+          in: query
+          required: false
+          description: Separated by commas. `holiday,bridge,work-suspension` by default.
+          schema:
+            type: array
+            items:
+              $ref: '#/components/schemas/HolidayType'
+            minItems: 1
+          style: form
+          explode: false
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Holiday'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/UnsupportedYear'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/days-off:
+    get:
+      operationId: listDaysOff
+      tags:
+        - Holidays
+      summary: Days off granted by decree
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DayOff'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/taxes/irt-tables:
+    get:
+      operationId: listIrtTables
+      tags:
+        - Taxes
+      summary: Income tax tables (IRT, group A) in force
+      parameters:
+        - $ref: '#/components/parameters/OnDate'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/IncomeTaxTable'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/taxes/vat-rates:
+    get:
+      operationId: listVatRates
+      tags:
+        - Taxes
+      summary: VAT rates in force
+      parameters:
+        - $ref: '#/components/parameters/OnDate'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VatRate'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/taxes/vat-regimes:
+    get:
+      operationId: listVatRegimes
+      tags:
+        - Taxes
+      summary: VAT regimes
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VatRegime'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/banks:
+    get:
+      operationId: listBanks
+      tags:
+        - Banks
+      summary: Authorized banks
+      parameters:
+        - name: ibanBankCode
+          in: query
+          required: false
+          description: Only the bank with this code in its IBAN.
+          schema:
+            type: string
+            pattern: ^\d{4}$
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Bank'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/banks/{code}:
+    get:
+      operationId: getBank
+      tags:
+        - Banks
+      summary: One bank
+      parameters:
+        - name: code
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Bank'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/languages:
+    get:
+      operationId: listLanguages
+      tags:
+        - Reference
+      summary: Official and national languages
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Language'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/banknotes-and-coins:
+    get:
+      operationId: listBanknotesAndCoins
+      tags:
+        - Reference
+      summary: Banknotes and coins of the kwanza
+      parameters:
+        - name: inCirculation
+          in: query
+          required: false
+          description: Everything by default.
+          schema:
+            type: boolean
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/BanknoteOrCoin'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/phone-prefixes:
+    get:
+      operationId: listPhonePrefixes
+      tags:
+        - Reference
+      summary: Mobile phone prefixes
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PhonePrefix'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/document-formats:
+    get:
+      operationId: listDocumentFormats
+      tags:
+        - Reference
+      summary: Formats of document and account numbers
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DocumentFormat'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/sources:
+    get:
+      operationId: listSources
+      tags:
+        - Sources
+      summary: Laws and official pages behind the data
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Source'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/sources/{id}:
+    get:
+      operationId: getSource
+      tags:
+        - Sources
+      summary: One source
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    $ref: '#/components/schemas/Source'
+                  meta:
+                    $ref: '#/components/schemas/DatasetMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/exchange-rates/latest:
+    get:
+      operationId: listLatestExchangeRates
+      tags:
+        - Exchange rates
+      summary: Latest rates of the BNA and the banks
+      x-stability: draft
+      parameters:
+        - name: institution
+          in: query
+          required: false
+          description: '`BNA`, or the code of a bank.'
+          schema:
+            type: string
+        - name: currency
+          in: query
+          required: false
+          schema:
+            type: string
+            pattern: ^[A-Z]{3}$
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExchangeRate'
+                  meta:
+                    $ref: '#/components/schemas/LiveMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/exchange-rates:
+    get:
+      operationId: listExchangeRates
+      tags:
+        - Exchange rates
+      summary: Rates of one institution over time
+      x-stability: draft
+      parameters:
+        - name: institution
+          in: query
+          required: true
+          description: '`BNA`, or the code of a bank.'
+          schema:
+            type: string
+        - name: currency
+          in: query
+          required: true
+          schema:
+            type: string
+            pattern: ^[A-Z]{3}$
+        - $ref: '#/components/parameters/From'
+        - $ref: '#/components/parameters/To'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ExchangeRate'
+                  meta:
+                    $ref: '#/components/schemas/LiveMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/indicators:
+    get:
+      operationId: listIndicators
+      tags:
+        - Indicators
+      summary: Economic indicators, such as those of the INE
+      x-stability: draft
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Indicator'
+                  meta:
+                    $ref: '#/components/schemas/LiveMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/indicators/{id}/observations:
+    get:
+      operationId: listObservations
+      tags:
+        - Indicators
+      summary: Values of an indicator, oldest first
+      x-stability: draft
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Observation'
+                  meta:
+                    $ref: '#/components/schemas/LiveMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/securities:
+    get:
+      operationId: listSecurities
+      tags:
+        - Securities
+      summary: Securities traded on BODIVA
+      x-stability: draft
+      parameters:
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Security'
+                  meta:
+                    $ref: '#/components/schemas/LiveMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/securities/{symbol}/prices:
+    get:
+      operationId: listSecurityPrices
+      tags:
+        - Securities
+      summary: Daily prices of a security, oldest first
+      x-stability: draft
+      parameters:
+        - name: symbol
+          in: path
+          required: true
+          schema:
+            type: string
+        - $ref: '#/components/parameters/From'
+        - $ref: '#/components/parameters/To'
+        - $ref: '#/components/parameters/IfNoneMatch'
+      responses:
+        '200':
+          description: OK
+          headers:
+            ETag:
+              $ref: '#/components/headers/ETag'
+            Cache-Control:
+              $ref: '#/components/headers/Cache-Control'
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                  - meta
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SecurityPrice'
+                  meta:
+                    $ref: '#/components/schemas/LiveMeta'
+        '304':
+          $ref: '#/components/responses/NotModified'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+  /v1/corrections:
+    post:
+      operationId: createCorrection
+      tags:
+        - Corrections
+      summary: Report an error in the data
+      x-stability: draft
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CorrectionRequest'
+            examples:
+              bank:
+                value:
+                  path: /v1/banks/BAI
+                  field: name
+                  suggestion: Banco Angolano de Investimentos, S.A.
+                  evidenceUrl: https://www.bna.ao/
+      responses:
+        '202':
+          description: Queued for review.
+          headers:
+            RateLimit-Limit:
+              $ref: '#/components/headers/RateLimit-Limit'
+            RateLimit-Remaining:
+              $ref: '#/components/headers/RateLimit-Remaining'
+            RateLimit-Reset:
+              $ref: '#/components/headers/RateLimit-Reset'
+          content:
+            application/json:
+              schema:
+                type: object
+                required:
+                  - data
+                properties:
+                  data:
+                    $ref: '#/components/schemas/CorrectionReceipt'
+        '400':
+          $ref: '#/components/responses/InvalidRequest'
+        '401':
+          $ref: '#/components/responses/InvalidApiKey'
+        '429':
+          $ref: '#/components/responses/RateLimited'
+        '500':
+          $ref: '#/components/responses/InternalError'
+        '503':
+          $ref: '#/components/responses/ServiceUnavailable'
+components:
+  securitySchemes:
+    apiKey:
+      type: http
+      scheme: bearer
+      description: Optional. A key only raises the limit of requests per minute.
+  parameters:
+    IfNoneMatch:
+      name: If-None-Match
+      in: header
+      description: '`ETag` of the copy you already have.'
+      schema:
+        type: string
+    OnDate:
+      name: onDate
+      in: query
+      required: false
+      description: What was in force on that day. Today by default.
+      schema:
+        $ref: '#/components/schemas/Date'
+    From:
+      name: from
+      in: query
+      required: true
+      description: First day, inclusive.
+      schema:
+        $ref: '#/components/schemas/Date'
+    To:
+      name: to
+      in: query
+      required: true
+      description: Last day, inclusive. At most 366 days after `from`.
+      schema:
+        $ref: '#/components/schemas/Date'
+  headers:
+    ETag:
+      description: Version of the response. Send it back in `If-None-Match`.
+      schema:
+        type: string
+    Cache-Control:
+      description: How long the response can be reused.
+      schema:
+        type: string
+    RateLimit-Limit:
+      description: Requests allowed per minute.
+      schema:
+        type: integer
+    RateLimit-Remaining:
+      description: Requests left in this minute.
+      schema:
+        type: integer
+    RateLimit-Reset:
+      description: Seconds until the count starts again.
+      schema:
+        type: integer
+    Retry-After:
+      description: Seconds to wait before trying again.
+      schema:
+        type: integer
+  responses:
+    NotModified:
+      description: The copy named in `If-None-Match` is still current.
+    InvalidRequest:
+      description: A parameter or the body is not valid.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            invalid_request:
+              value:
+                error:
+                  code: invalid_request
+                  message: null
+                  details:
+                    - field: onDate
+                      code: invalid_format
+                  requestId: req_01
+    InvalidApiKey:
+      description: The key does not exist or was revoked. A request without a key never gets this.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            invalid_api_key:
+              value:
+                error:
+                  code: invalid_api_key
+                  message: null
+                  details: []
+                  requestId: req_01
+    NotFound:
+      description: Nothing has that code.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            not_found:
+              value:
+                error:
+                  code: not_found
+                  message: Não encontrámos o que procuras.
+                  details: []
+                  requestId: req_01
+    UnsupportedYear:
+      description: There is no calendar for that year.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            unsupported_year:
+              value:
+                error:
+                  code: unsupported_year
+                  message: Ainda não temos o calendário desse ano.
+                  details: []
+                  requestId: req_01
+    RateLimited:
+      description: Too many requests in this minute.
+      headers:
+        RateLimit-Limit:
+          $ref: '#/components/headers/RateLimit-Limit'
+        RateLimit-Remaining:
+          $ref: '#/components/headers/RateLimit-Remaining'
+        RateLimit-Reset:
+          $ref: '#/components/headers/RateLimit-Reset'
+        Retry-After:
+          $ref: '#/components/headers/Retry-After'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            rate_limited:
+              value:
+                error:
+                  code: rate_limited
+                  message: Demasiados pedidos. Tenta de novo daqui a pouco.
+                  details: []
+                  requestId: req_01
+    InternalError:
+      description: Something failed on our side.
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            internal_error:
+              value:
+                error:
+                  code: internal_error
+                  message: Algo falhou do nosso lado. Tenta de novo daqui a pouco.
+                  details: []
+                  requestId: req_01
+    ServiceUnavailable:
+      description: The API is down for a short while.
+      headers:
+        Retry-After:
+          $ref: '#/components/headers/Retry-After'
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+          examples:
+            service_unavailable:
+              value:
+                error:
+                  code: service_unavailable
+                  message: O serviço está indisponível. Tenta de novo daqui a pouco.
+                  details: []
+                  requestId: req_01
+  schemas:
+    Date:
+      type: string
+      description: Day in Angola (WAT, UTC+1), as YYYY-MM-DD.
+      format: date
+    Decimal:
+      type: string
+      description: Exact decimal written as text, so that no cents are lost. Never parse it into a float to do maths.
+      pattern: ^\d+(\.\d+)?$
+    ProvinceCode:
+      type: string
+      pattern: ^AO[A-Z]{3}\d{2}$
+    MunicipalityCode:
+      type: string
+      pattern: ^AO[A-Z]{3}\d{4}$
+    CommuneCode:
+      type: string
+      pattern: ^AO[A-Z]{3}\d{6}$
+    TerritoryCode:
+      type: string
+      description: Code of a province, municipality or commune.
+      pattern: ^AO[A-Z]{3}\d{2}(\d{2}){0,2}$
+    TerritoryKind:
+      type: string
+      enum:
+        - province
+        - municipality
+        - commune
+    HolidayType:
+      type: string
+      enum:
+        - holiday
+        - bridge
+        - work-suspension
+        - celebration
+    DatasetMeta:
+      type: object
+      required:
+        - updatedOn
+        - sourceIds
+      properties:
+        updatedOn:
+          description: Last time the dataset was reviewed.
+          $ref: '#/components/schemas/Date'
+        sourceIds:
+          type: array
+          items:
+            type: string
+          description: Ids of the sources behind the data. See `/v1/sources`.
+    LiveMeta:
+      type: object
+      required:
+        - updatedAt
+        - isStale
+        - sourceIds
+      properties:
+        updatedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Last successful reading of the source; `null` if there has been none.
+        isStale:
+          type: boolean
+          description: The source should have been read again by now. The data is the last known.
+        sourceIds:
+          type: array
+          items:
+            type: string
+    Province:
+      type: object
+      required:
+        - code
+        - name
+        - slug
+        - seatMunicipalityCode
+      properties:
+        code:
+          $ref: '#/components/schemas/ProvinceCode'
+        name:
+          type: string
+        slug:
+          type: string
+        seatMunicipalityCode:
+          $ref: '#/components/schemas/MunicipalityCode'
+      examples:
+        - code: AOCDA01
+          name: Cabinda
+          slug: cabinda
+          seatMunicipalityCode: AOCDA0101
+    Municipality:
+      type: object
+      required:
+        - code
+        - provinceCode
+        - name
+        - slug
+        - structureType
+      properties:
+        code:
+          $ref: '#/components/schemas/MunicipalityCode'
+        provinceCode:
+          $ref: '#/components/schemas/ProvinceCode'
+        name:
+          type: string
+        slug:
+          type: string
+          description: Unique within the province.
+        structureType:
+          type: string
+          description: Class of the municipality, by decree.
+          enum:
+            - A
+            - B
+            - C
+            - D
+            - E
+        aliases:
+          type: array
+          items:
+            type: string
+          description: Other spellings. Absent when there are none.
+      examples:
+        - code: AOCDA0101
+          provinceCode: AOCDA01
+          name: Cabinda
+          slug: cabinda
+          structureType: A
+    Commune:
+      type: object
+      required:
+        - code
+        - municipalityCode
+        - provinceCode
+        - name
+        - slug
+      properties:
+        code:
+          $ref: '#/components/schemas/CommuneCode'
+        municipalityCode:
+          $ref: '#/components/schemas/MunicipalityCode'
+        provinceCode:
+          $ref: '#/components/schemas/ProvinceCode'
+        name:
+          type: string
+        slug:
+          type: string
+          description: Unique within the municipality.
+        aliases:
+          type: array
+          items:
+            type: string
+          description: Other spellings. Absent when there are none.
+      examples:
+        - code: AOCDA010201
+          municipalityCode: AOCDA0102
+          provinceCode: AOCDA01
+          name: Lândana
+          slug: landana
+    TerritorySearchResult:
+      type: object
+      required:
+        - kind
+        - code
+        - name
+        - slug
+        - parentCode
+        - matchedName
+      properties:
+        kind:
+          $ref: '#/components/schemas/TerritoryKind'
+        code:
+          $ref: '#/components/schemas/TerritoryCode'
+        name:
+          type: string
+        slug:
+          type: string
+        parentCode:
+          type:
+            - string
+            - 'null'
+          description: Code of the province or municipality it belongs to; `null` for a province.
+        matchedName:
+          type: string
+          description: The name or alias that matched the query.
+      examples:
+        - kind: province
+          code: AOUGE03
+          name: Uíge
+          slug: uige
+          parentCode: null
+          matchedName: Uíge
+    TerritoryChain:
+      type: object
+      required:
+        - province
+        - municipality
+        - commune
+      properties:
+        province:
+          $ref: '#/components/schemas/Province'
+        municipality:
+          oneOf:
+            - $ref: '#/components/schemas/Municipality'
+            - type: 'null'
+        commune:
+          oneOf:
+            - $ref: '#/components/schemas/Commune'
+            - type: 'null'
+      description: A unit and everything above it. The levels below the unit are `null`.
+    Holiday:
+      type: object
+      required:
+        - date
+        - ruleId
+        - name
+        - type
+        - startsAt
+        - isBridge
+        - legalBasis
+      properties:
+        date:
+          $ref: '#/components/schemas/Date'
+        ruleId:
+          type: string
+          description: Rule behind the date. A bridge has the id of the holiday it extends.
+        name:
+          type: string
+        type:
+          $ref: '#/components/schemas/HolidayType'
+        startsAt:
+          type:
+            - string
+            - 'null'
+          description: Local time (HH:MM) when only part of the day is off; `null` for the whole day.
+          pattern: ^\d{2}:\d{2}$
+        isBridge:
+          type: boolean
+        legalBasis:
+          type: string
+          description: Id of the source.
+      examples:
+        - date: 2026-01-02
+          ruleId: new-year
+          name: Ponte (Dia do Ano Novo)
+          type: bridge
+          startsAt: null
+          isBridge: true
+          legalBasis: lei-11-18
+    DayOff:
+      type: object
+      required:
+        - date
+        - name
+        - scope
+        - startsAt
+        - excludes
+        - legalBasis
+      properties:
+        date:
+          $ref: '#/components/schemas/Date'
+        name:
+          type: string
+        scope:
+          type: string
+          description: '`national`, or the code of a province.'
+          pattern: ^(national|AO[A-Z]{3}\d{2})$
+        startsAt:
+          type:
+            - string
+            - 'null'
+          description: Local time (HH:MM) when only part of the day is off; `null` for the whole day.
+          pattern: ^\d{2}:\d{2}$
+        excludes:
+          type:
+            - string
+            - 'null'
+          description: Who the day off does not cover, in the words of the decree.
+        legalBasis:
+          type: string
+          description: Id of the source.
+      description: A day off granted by decree ("tolerância de ponto").
+    IncomeTaxBracket:
+      type: object
+      required:
+        - order
+        - lowerBoundExclusive
+        - upperBoundInclusive
+        - fixedAmount
+        - rate
+        - excessOver
+      properties:
+        order:
+          type: integer
+          minimum: 1
+        lowerBoundExclusive:
+          $ref: '#/components/schemas/Decimal'
+        upperBoundInclusive:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: '`null` in the last bracket.'
+        fixedAmount:
+          $ref: '#/components/schemas/Decimal'
+        rate:
+          $ref: '#/components/schemas/Decimal'
+        excessOver:
+          $ref: '#/components/schemas/Decimal'
+    IncomeTaxTable:
+      type: object
+      required:
+        - id
+        - currency
+        - period
+        - exemptUpTo
+        - formula
+        - rounding
+        - validFrom
+        - validTo
+        - legalBasis
+        - brackets
+      properties:
+        id:
+          type: string
+        currency:
+          type: string
+          enum:
+            - AOA
+        period:
+          type: string
+          enum:
+            - monthly
+        exemptUpTo:
+          $ref: '#/components/schemas/Decimal'
+        formula:
+          type: string
+        rounding:
+          type: string
+          enum:
+            - half-up-2
+        validFrom:
+          $ref: '#/components/schemas/Date'
+        validTo:
+          oneOf:
+            - $ref: '#/components/schemas/Date'
+            - type: 'null'
+          description: Last day in force; `null` if there is no end date.
+        legalBasis:
+          type: string
+          description: Id of the source.
+        brackets:
+          type: array
+          items:
+            $ref: '#/components/schemas/IncomeTaxBracket'
+    VatRate:
+      type: object
+      required:
+        - id
+        - rate
+        - appliesTo
+        - conditions
+        - validFrom
+        - validTo
+        - legalBasis
+      properties:
+        id:
+          type: string
+        rate:
+          $ref: '#/components/schemas/Decimal'
+        appliesTo:
+          type: string
+        conditions:
+          type:
+            - string
+            - 'null'
+          description: What has to be met for the rate to apply; `null` if nothing.
+        validFrom:
+          $ref: '#/components/schemas/Date'
+        validTo:
+          oneOf:
+            - $ref: '#/components/schemas/Date'
+            - type: 'null'
+          description: Last day in force; `null` if there is no end date.
+        legalBasis:
+          type: string
+          description: Id of the source.
+      examples:
+        - id: vat-general
+          rate: '0.14'
+          appliesTo: Importações, transmissões de bens e prestações de serviços (taxa geral)
+          conditions: null
+          validFrom: 2024-01-01
+          validTo: null
+          legalBasis: lei-14-23
+    VatRegime:
+      type: object
+      required:
+        - id
+        - name
+        - turnoverFrom
+        - turnoverBelow
+        - legalBasis
+      properties:
+        id:
+          type: string
+          enum:
+            - exclusion
+            - simplified
+            - general
+        name:
+          type: string
+        turnoverFrom:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: Lowest yearly turnover, inclusive.
+        turnoverBelow:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: Highest yearly turnover, exclusive.
+        legalBasis:
+          type: string
+          description: Id of the source.
+      examples:
+        - id: exclusion
+          name: Regime de exclusão
+          turnoverFrom: null
+          turnoverBelow: '25000000'
+          legalBasis: lei-14-23
+    Bank:
+      type: object
+      required:
+        - code
+        - name
+        - bnaRegistrationNumber
+        - ibanBankCode
+        - ibanBankCodeStatus
+        - status
+      properties:
+        code:
+          type: string
+        name:
+          type: string
+        bnaRegistrationNumber:
+          type: string
+        ibanBankCode:
+          type: string
+          pattern: ^\d{4}$
+        ibanBankCodeStatus:
+          type: string
+          description: '`observed`: seen in a real IBAN. `derived`: worked out from the registration number.'
+          enum:
+            - derived
+            - observed
+        status:
+          type: string
+          enum:
+            - authorized
+      examples:
+        - code: ACCESS
+          name: Access Bank Angola, S.A.
+          bnaRegistrationNumber: '58'
+          ibanBankCode: '0058'
+          ibanBankCodeStatus: derived
+          status: authorized
+    Language:
+      type: object
+      required:
+        - id
+        - name
+        - iso6393
+        - status
+        - legalBasis
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        aliases:
+          type: array
+          items:
+            type: string
+          description: Other names. Absent when there are none.
+        iso6393:
+          type:
+            - string
+            - 'null'
+          description: ISO 639-3 code.
+        status:
+          type: string
+          enum:
+            - official
+            - national
+        legalBasis:
+          type: string
+          description: Id of the source.
+      examples:
+        - id: portuguese
+          name: Português
+          iso6393: por
+          status: official
+          legalBasis: cra-2010
+    BanknoteOrCoin:
+      type: object
+      required:
+        - id
+        - kind
+        - faceValue
+        - currency
+        - series
+        - color
+        - widthMm
+        - heightMm
+        - substrate
+        - circulationFrom
+        - inCirculation
+        - legalBasis
+      properties:
+        id:
+          type: string
+        kind:
+          type: string
+          enum:
+            - banknote
+            - coin
+        faceValue:
+          $ref: '#/components/schemas/Decimal'
+        currency:
+          type: string
+          enum:
+            - AOA
+        series:
+          type: string
+        color:
+          type:
+            - string
+            - 'null'
+        widthMm:
+          type:
+            - number
+            - 'null'
+        heightMm:
+          type:
+            - number
+            - 'null'
+        substrate:
+          type:
+            - string
+            - 'null'
+          enum:
+            - polymer
+            - cotton-paper
+            - null
+        circulationFrom:
+          oneOf:
+            - $ref: '#/components/schemas/Date'
+            - type: 'null'
+        inCirculation:
+          type: boolean
+        legalBasis:
+          type: string
+          description: Id of the source.
+      examples:
+        - id: note-200-2020
+          kind: banknote
+          faceValue: '200'
+          currency: AOA
+          series: '2020'
+          color: Azul
+          widthMm: 120
+          heightMm: 62
+          substrate: polymer
+          circulationFrom: 2020-07-30
+          inCirculation: true
+          legalBasis: lei-7-20
+    PhonePrefix:
+      type: object
+      required:
+        - prefix
+        - operator
+        - service
+        - legalBasis
+        - status
+      properties:
+        prefix:
+          type: string
+        operator:
+          type: string
+          description: Operator the prefix was assigned to. A number may have been ported since.
+        service:
+          type: string
+          enum:
+            - mobile
+        legalBasis:
+          type: string
+          description: Id of the source.
+        status:
+          type: string
+          enum:
+            - confirmed
+      examples:
+        - prefix: '91'
+          operator: Movicel
+          service: mobile
+          legalBasis: dp-181-19
+          status: confirmed
+    DocumentFormat:
+      type: object
+      required:
+        - id
+        - name
+        - length
+        - pattern
+        - normalization
+        - checksum
+        - example
+        - legalBasis
+        - status
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        length:
+          type:
+            - integer
+            - 'null'
+        pattern:
+          type:
+            - string
+            - 'null'
+          description: Regular expression, applied after normalization.
+        normalization:
+          type:
+            - string
+            - 'null'
+          description: What to do to the text first, in Portuguese.
+        checksum:
+          type:
+            - string
+            - 'null'
+          enum:
+            - iso13616+iso7064-mod97-10
+            - iso7064-mod97-10
+            - icao9303
+            - null
+        example:
+          type:
+            - string
+            - 'null'
+          description: Made-up value.
+        legalBasis:
+          type: array
+          items:
+            type: string
+          description: Ids of the sources.
+        status:
+          type: string
+          description: '`confirmed`: set by law or standard. `observed`: only seen in practice. `pending`: not known yet.'
+          enum:
+            - confirmed
+            - observed
+            - pending
+      examples:
+        - id: iban
+          name: IBAN angolano
+          length: 25
+          pattern: ^AO\d{23}$
+          normalization: Tirar espaços, pontos e hífenes; maiúsculas
+          checksum: iso13616+iso7064-mod97-10
+          example: AO06999900000000000000182
+          legalBasis:
+            - aviso-bna-6-15
+          status: confirmed
+    Source:
+      type: object
+      required:
+        - id
+        - title
+        - kind
+        - issuer
+        - publishedOn
+        - gazette
+        - url
+        - accessedOn
+        - notes
+      properties:
+        id:
+          type: string
+        title:
+          type: string
+        kind:
+          type: string
+          enum:
+            - law
+            - rectification
+            - presidential-decree
+            - bna-notice
+            - official-page
+            - standard
+        issuer:
+          type: string
+        publishedOn:
+          oneOf:
+            - $ref: '#/components/schemas/Date'
+            - type: 'null'
+        gazette:
+          type:
+            - string
+            - 'null'
+          description: Reference in the official gazette (Diário da República).
+        url:
+          type:
+            - string
+            - 'null'
+          format: uri
+        accessedOn:
+          $ref: '#/components/schemas/Date'
+        notes:
+          type: string
+      examples:
+        - id: lei-14-24
+          title: Lei n.º 14/24, de 5 de Setembro (Divisão Político-Administrativa)
+          kind: law
+          issuer: Assembleia Nacional
+          publishedOn: 2024-09-05
+          gazette: DR Iª Série n.º 171, pág. 9800
+          url: https://lex.ao/docs/assembleia-nacional/2024/lei-n-o-14-24-de-05-de-setembro/
+          accessedOn: 2026-12-22
+          notes: Províncias, municípios, comunas e sedes
+    ExchangeRate:
+      type: object
+      required:
+        - institution
+        - currency
+        - date
+        - buy
+        - sell
+      properties:
+        institution:
+          type: string
+          description: '`BNA`, or the code of a bank.'
+        currency:
+          type: string
+          description: ISO 4217 code of the foreign currency.
+          pattern: ^[A-Z]{3}$
+        date:
+          $ref: '#/components/schemas/Date'
+        buy:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: Kwanzas the institution pays for one unit.
+        sell:
+          oneOf:
+            - $ref: '#/components/schemas/Decimal'
+            - type: 'null'
+          description: Kwanzas the institution charges for one unit.
+    Indicator:
+      type: object
+      required:
+        - id
+        - name
+        - unit
+        - frequency
+        - sourceIds
+      properties:
+        id:
+          type: string
+        name:
+          type: string
+        unit:
+          type: string
+        frequency:
+          type: string
+          enum:
+            - monthly
+            - quarterly
+            - yearly
+        sourceIds:
+          type: array
+          items:
+            type: string
+    Observation:
+      type: object
+      required:
+        - period
+        - value
+      properties:
+        period:
+          type: string
+          description: YYYY, YYYY-MM or YYYY-Qn, depending on the frequency.
+          pattern: ^\d{4}(-(0[1-9]|1[0-2]|Q[1-4]))?$
+        value:
+          type: string
+          description: Exact decimal written as text. May be negative.
+          pattern: ^-?\d+(\.\d+)?$
+    Security:
+      type: object
+      required:
+        - symbol
+        - name
+        - isin
+      properties:
+        symbol:
+          type: string
+        name:
+          type: string
+        isin:
+          type:
+            - string
+            - 'null'
+          pattern: ^[A-Z]{2}[A-Z0-9]{9}\d$
+    SecurityPrice:
+      type: object
+      required:
+        - date
+        - closePrice
+        - currency
+      properties:
+        date:
+          $ref: '#/components/schemas/Date'
+        closePrice:
+          $ref: '#/components/schemas/Decimal'
+        currency:
+          type: string
+          description: ISO 4217 code.
+          pattern: ^[A-Z]{3}$
+    CorrectionRequest:
+      type: object
+      required:
+        - path
+        - suggestion
+        - evidenceUrl
+      properties:
+        path:
+          type: string
+          description: Path of the resource that is wrong, e.g. `/v1/banks/BAI`.
+          pattern: ^/v1/
+          maxLength: 200
+        field:
+          type: string
+          description: Field that is wrong. Leave it out if something is missing.
+          maxLength: 100
+        suggestion:
+          type: string
+          description: What it should say.
+          minLength: 1
+          maxLength: 1000
+        evidenceUrl:
+          type: string
+          description: Official text or page that proves it.
+          format: uri
+          maxLength: 500
+      description: 'Has no contact field on purpose: no personal data is collected.'
+    CorrectionReceipt:
+      type: object
+      required:
+        - id
+      properties:
+        id:
+          type: string
+    ErrorCode:
+      type: string
+      description: Stable. Decide by this code, never by the message.
+      enum:
+        - invalid_request
+        - invalid_api_key
+        - not_found
+        - unsupported_year
+        - rate_limited
+        - internal_error
+        - service_unavailable
+    ErrorDetail:
+      type: object
+      required:
+        - field
+        - code
+      properties:
+        field:
+          type: string
+          description: Name of the parameter, or path of the field in the body.
+        code:
+          type: string
+          description: Stable.
+          enum:
+            - required
+            - invalid_format
+            - invalid_value
+            - too_short
+            - too_long
+            - out_of_range
+            - range_too_large
+            - unknown_field
+    ErrorResponse:
+      type: object
+      required:
+        - error
+      properties:
+        error:
+          type: object
+          required:
+            - code
+            - message
+            - details
+            - requestId
+          properties:
+            code:
+              $ref: '#/components/schemas/ErrorCode'
+            message:
+              type:
+                - string
+                - 'null'
+              description: Portuguese text that can be shown to the user; `null` if the error is only for the developer.
+            details:
+              type: array
+              items:
+                $ref: '#/components/schemas/ErrorDetail'
+              description: Empty unless the code is `invalid_request`.
+            requestId:
+              type: string
+              description: Quote it when asking for help.

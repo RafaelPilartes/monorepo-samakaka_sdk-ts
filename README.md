@@ -67,6 +67,7 @@ Every dataset cites the laws and official publications it comes from, listed in 
 - `packages/data`: versioned JSON files and their sources
 - `packages/validators`: IBAN, NBA, NIF, BI, mobile phone and passport (MRZ)
 - `packages/sdk`: the `samakaka` package, which bundles the data and the validators
+- `packages/api-contract`: OpenAPI contract of the future public API
 - `packages/test-vectors`: test cases in plain JSON, to be shared with other languages
 - `packages/config`: shared ESLint, TypeScript, Prettier and build config
 

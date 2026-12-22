@@ -1,0 +1,16 @@
+# 0003: The contract of the public API
+
+Date: 2026-12-22
+
+## Decisions
+
+- **The contract is an OpenAPI 3.1 file written by hand**, in `packages/api-contract`. The API lives in another repository, so neither side can import the types of the other. The API is expected to compare the document it generates with this one.
+- **The API serves data and does not validate documents or calculate taxes.** IBANs, identity cards and salaries stay on the device of whoever has them; the SDK does that work offline. Other languages get the same results from `packages/test-vectors`.
+- **Items have the same fields as in the SDK.** Tests check every item of the datasets, and the results of the SDK functions, against the contract.
+- **Units are found by code only.** A slug can repeat between parents, so names and slugs go through `/v1/territory/search`.
+- **Errors have a stable `code`, and a Portuguese `message` only when the end user can act on it.** A message for developers would end up on somebody's screen.
+- **No pages.** The longest list has a few hundred items, and series over time are limited by dates.
+- **The contract does not say how many requests are allowed.** The headers do, so the numbers can change without a new version.
+- **A stale source does not fail.** Live data keeps the last known values, with `isStale: true` in `meta`.
+- **Exchange rates, indicators, securities and corrections are drafts.** Their shape was designed without reading the real sources, and has to be confirmed when the jobs that read them exist.
+- **Correction reports have no contact field**, so no personal data is collected.

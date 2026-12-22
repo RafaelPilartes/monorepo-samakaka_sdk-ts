@@ -1,0 +1,31 @@
+{
+  "name": "@samakaka-sdk/api-contract",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "OpenAPI contract of the public Samakaka API",
+  "exports": {
+    ".": "./src/contract.ts",
+    "./openapi.yaml": "./openapi.yaml"
+  },
+  "scripts": {
+    "lint": "eslint .",
+    "typecheck": "tsc",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "ajv": "^8.20.0",
+    "ajv-formats": "3.0.1",
+    "yaml": "2.9.1"
+  },
+  "devDependencies": {
+    "@samakaka-sdk/config": "workspace:*",
+    "@samakaka-sdk/data": "workspace:*",
+    "@seriousme/openapi-schema-validator": "2.12.0",
+    "@types/node": "24.19.5",
+    "eslint": "10.17.0",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

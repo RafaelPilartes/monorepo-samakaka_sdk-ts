@@ -48,6 +48,7 @@
     "prepack": "pnpm --filter samakaka... build"
   },
   "devDependencies": {
+    "@samakaka-sdk/api-contract": "workspace:*",
     "@samakaka-sdk/config": "workspace:*",
     "@samakaka-sdk/data": "workspace:*",
     "@samakaka-sdk/test-vectors": "workspace:*",
