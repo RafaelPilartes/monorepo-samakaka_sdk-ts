@@ -1,0 +1,4 @@
+pnpm-lock.yaml
+packages/data/_incoming/
+packages/data/src/**/*.json
+packages/data/sources.md

@@ -1,0 +1,9 @@
+packages:
+  - 'packages/*'
+
+saveExact: true
+engineStrict: true
+
+# pnpm blocks install scripts by default; allow only what needs a native binary.
+allowBuilds:
+  esbuild: true

@@ -1,0 +1,15 @@
+{
+  "name": "@samakaka-sdk/validators",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "IBAN, NIF, phone, BI, passport (MRZ), driving licence",
+  "devDependencies": {
+    "@samakaka-sdk/config": "workspace:*",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "eslint": "10.17.0",
+    "vitest": "5.1.2"
+  }
+}

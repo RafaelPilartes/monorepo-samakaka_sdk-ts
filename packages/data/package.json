@@ -1,0 +1,13 @@
+{
+  "name": "@samakaka-sdk/data",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "Versioned JSON and sources.md, the single source",
+  "devDependencies": {
+    "@samakaka-sdk/config": "workspace:*",
+    "typescript": "6.0.3",
+    "vitest": "5.1.2"
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "name": "@samakaka-sdk/sdk",
+  "version": "0.0.0",
+  "private": true,
+  "license": "MIT",
+  "type": "module",
+  "description": "npm package `samakaka`: data, offline validators and API client",
+  "dependencies": {
+    "zod": "4.6.7",
+    "@samakaka-sdk/data": "workspace:*",
+    "@samakaka-sdk/validators": "workspace:*"
+  },
+  "devDependencies": {
+    "@samakaka-sdk/config": "workspace:*",
+    "tsup": "9.0.0",
+    "typescript": "6.0.3",
+    "eslint": "10.17.0",
+    "vitest": "5.1.2"
+  }
+}
