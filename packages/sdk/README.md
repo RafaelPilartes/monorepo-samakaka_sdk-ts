@@ -1,8 +1,18 @@
 # samakaka
 
-Angola in your code: provinces and municipalities, holidays, income tax, banks, and validators for IBAN, NIF, BI and phone numbers. Every dataset cites the law or the official page it comes from.
+Angola in your code: its territory, holidays, income tax and banks, and validators for IBAN, NIF, BI and phone numbers.
 
-Everything runs offline: the package never sends the documents or salaries you check anywhere. There are no runtime dependencies.
+```ts
+import { calculateIrtGroupA, isHoliday, validatePhone } from 'samakaka';
+
+isHoliday('2026-11-11'); // true
+validatePhone('923 000 000').e164; // '+244923000000'
+calculateIrtGroupA('250000', '2026-12-22').tax; // '40250.00'
+```
+
+- **Every dataset cites its source**: the law or the official page it comes from.
+- **It works offline.** The data comes inside the package, and the documents and salaries you check never leave your app.
+- **No runtime dependencies**, and its own types.
 
 ## Installation
 
@@ -10,27 +20,31 @@ Everything runs offline: the package never sends the documents or salaries you c
 npm i samakaka
 ```
 
-Works in Node 22 or later and in the browser, with ES modules and CommonJS, and includes its own types. Bundlers keep only what you import: `validateIban` adds about 2 kB to a page, and the whole package about 24 kB (minified and gzipped).
+Works in Node 22 or later and in the browser, with ES modules and CommonJS. Bundlers keep only what you import: `validateIban` adds about 2 kB to a page, and the whole package about 24 kB (minified and gzipped).
 
 ## Examples
 
 ### Territory
 
+The 21 provinces, 326 municipalities and 378 communes of the 2024 law, with their official codes. The search does not mind accents or capital letters.
+
 ```ts
-import { getMunicipalities, getProvince, searchTerritory } from 'samakaka';
+import { getMunicipalities, getParentChain, getProvince, searchTerritory } from 'samakaka';
 
 getProvince('luanda')?.code; // 'AOLDA05'
 getMunicipalities('AOLDA05').length; // 16
+getParentChain('AOLDA0515')?.province.name; // 'Luanda'
 searchTerritory('uige', { kinds: ['province'] })[0]?.name; // 'Uíge'
 ```
 
 ### Holidays and business days
 
 ```ts
-import { addBusinessDays, getHolidays, isHoliday } from 'samakaka';
+import { addBusinessDays, countBusinessDays, getHolidays, isHoliday } from 'samakaka';
 
 isHoliday('2026-11-11'); // true
 addBusinessDays('2026-12-24', 1); // '2026-12-28'
+countBusinessDays('2026-12-01', '2027-01-01'); // 22
 getHolidays(2026).holidays[1];
 // { date: '2026-01-02', name: 'Ponte (Dia do Ano Novo)', type: 'bridge', legalBasis: 'lei-11-18', ... }
 ```
@@ -58,6 +72,15 @@ errors.map((code) => errorMessagesPt[code]);
 // ['O número não começa por um prefixo móvel de Angola.']
 ```
 
+### Banks
+
+```ts
+import { getBankByIbanCode, getBanks } from 'samakaka';
+
+getBanks().length; // 22
+getBankByIbanCode('0040')?.name; // 'Banco Angolano de Investimentos, S.A.'
+```
+
 ## What is included
 
 | Area       | Functions                                                                                                                         |
@@ -69,13 +92,20 @@ errors.map((code) => errorMessagesPt[code]);
 | Formatting | `formatIban`, `formatPhone`, `computeMrzCheckDigit`                                                                               |
 | Other data | `getBanks`, `getBank`, `getBankByIbanCode`, `getLanguages`, `getBanknotesAndCoins`, `getPhonePrefixes`, `getSources`, `getSource` |
 
+## When something is wrong
+
+- **Validators never throw** for a wrong text: they give `isValid: false` and the reasons in `errors`. `errorMessagesPt` has a sentence in Portuguese for each one.
+- **`calculateIrtGroupA` and `getHolidays` say it in the answer**, in `error`, such as `invalid_amount` or `unsupported_year`.
+- **What looks for one thing gives `null`** when it does not exist, such as `getProvince` or `getBank`.
+- **A date that does not exist always throws a `RangeError`.** So does an unsupported year in what answers with a date, a number or yes and no, because a plain `false` would hide the mistake.
+
 ## Good to know
 
 - A validator checks the format and the check digits. It cannot tell whether an account, a document or a phone number exists.
 - `formatStatus` is `confirmed` when the format comes from an official text and `observed` when it is only known from use.
-- Holidays cover 2019 to ten years from now. Functions that return a plain value throw a `RangeError` for an invalid date or an unsupported year.
-- The data comes inside the package. When a law changes, you get the new values by updating to a new version.
+- Holidays cover 2019 to ten years from now.
 - Days with only the afternoon off, such as 24 and 31 December, count as business days.
+- The data comes inside the package. When a law changes, you get the new values by updating to a new version.
 
 ## Sources
 
@@ -85,6 +115,7 @@ Every dataset cites the laws and official publications it comes from. Holidays a
 import { getSource } from 'samakaka';
 
 getSource('lei-14-25')?.title; // 'Lei n.º 14/25, de 30 de Dezembro (OGE 2026)'
+getSource('lei-14-25')?.gazette; // 'DR Iª Série n.º 244'
 ```
 
 The full list, in Portuguese, is in [sources.md](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/blob/main/packages/data/sources.md). This package is not an official service and does not replace the published law.
