@@ -1,4 +1,4 @@
-import { phonePrefixes } from '@samakaka-sdk/data';
+import { documentFormats, phonePrefixes } from '@samakaka-sdk/data';
 import { describe, expect, it } from 'vitest';
 
 import { formatPhone, validatePhone } from '../src';
@@ -20,6 +20,11 @@ describe('validatePhone', () => {
     },
   );
 
+  it('accepts the documented example', () => {
+    const example = documentFormats.items.find(({ id }) => id === 'mobile-phone')?.example;
+    expect(validatePhone(example ?? '').isValid).toBe(true);
+  });
+
   it.each(phonePrefixes.items)('gives $prefix to $operator', ({ prefix, operator }) => {
     expect(validatePhone(`${prefix}0000000`)).toMatchObject({ prefix, originalOperator: operator });
   });
@@ -28,7 +33,6 @@ describe('validatePhone', () => {
     ['', ['empty']],
     ['+244', ['empty']],
     ['953000000', ['invalid_prefix']],
-    // The documented example has the right shape but an unassigned prefix.
     ['900000000', ['invalid_prefix']],
     ['222000000', ['invalid_prefix']],
     ['92300000', ['invalid_length']],
