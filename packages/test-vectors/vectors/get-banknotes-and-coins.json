@@ -1,0 +1,22 @@
+{
+  "dataset": "get-banknotes-and-coins",
+  "function": "getBanknotesAndCoins",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "bna-notas-moedas",
+    "lei-7-20",
+    "aviso-bna-16-20",
+    "lei-20-12",
+    "lei-4-14",
+    "lei-17-15",
+    "lei-1-22",
+    "lei-11-26"
+  ],
+  "count": 3,
+  "items": [
+    {"id": "all", "input": {}, "expected": [{"id": "note-200-2020"}, {"id": "note-500-2020"}, {"id": "note-1000-2020"}, {"id": "note-2000-2020"}, {"id": "note-5000-2020"}, {"id": "coin-0-50-2012"}, {"id": "coin-1-2012"}, {"id": "coin-5-2012"}, {"id": "coin-10-2012"}, {"id": "coin-20-2014"}, {"id": "coin-50-2012"}, {"id": "coin-100-2012"}, {"id": "coin-200-2022"}, {"id": "coin-50-2026-bna-50-years"}]},
+    {"id": "in-circulation", "input": {"options": {"inCirculation": true}}, "expected": [{"id": "note-200-2020"}, {"id": "note-500-2020"}, {"id": "note-1000-2020"}, {"id": "note-2000-2020"}, {"id": "note-5000-2020"}, {"id": "coin-0-50-2012"}, {"id": "coin-1-2012"}, {"id": "coin-5-2012"}, {"id": "coin-10-2012"}, {"id": "coin-20-2014"}, {"id": "coin-50-2012"}, {"id": "coin-100-2012"}, {"id": "coin-200-2022"}]},
+    {"id": "not-in-circulation", "input": {"options": {"inCirculation": false}}, "expected": [{"id": "coin-50-2026-bna-50-years"}]}
+  ]
+}

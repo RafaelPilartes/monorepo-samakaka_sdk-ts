@@ -1,0 +1,20 @@
+{
+  "dataset": "count-business-days",
+  "function": "countBusinessDays",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-10-11",
+    "lei-11-18"
+  ],
+  "count": 7,
+  "items": [
+    {"id": "same-day", "input": {"from": "2026-12-22", "to": "2026-12-22"}, "expected": 0},
+    {"id": "one-day", "input": {"from": "2026-12-22", "to": "2026-12-23"}, "expected": 1},
+    {"id": "excludes-the-end", "input": {"from": "2026-12-25", "to": "2026-12-28"}, "expected": 0},
+    {"id": "carnival-week", "input": {"from": "2026-02-16", "to": "2026-02-21"}, "expected": 3},
+    {"id": "december", "input": {"from": "2026-12-01", "to": "2027-01-01"}, "expected": 22},
+    {"id": "year-2026", "input": {"from": "2026-01-01", "to": "2027-01-01"}, "expected": 248},
+    {"id": "year-2028", "input": {"from": "2028-01-01", "to": "2029-01-01"}, "expected": 247}
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "dataset": "get-vat-regime",
+  "function": "getVatRegime",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-23"
+  ],
+  "count": 8,
+  "items": [
+    {"id": "zero", "input": {"annualTurnover": "0"}, "expected": {"id": "exclusion"}},
+    {"id": "below-simplified", "input": {"annualTurnover": "24999999.99"}, "expected": {"id": "exclusion"}},
+    {"id": "simplified-lower-bound", "input": {"annualTurnover": "25000000"}, "expected": {"id": "simplified"}},
+    {"id": "below-general", "input": {"annualTurnover": "349999999.99"}, "expected": {"id": "simplified"}},
+    {"id": "general-lower-bound", "input": {"annualTurnover": "350000000"}, "expected": {"id": "general"}},
+    {"id": "negative", "input": {"annualTurnover": "-1"}, "expected": null},
+    {"id": "not-a-number", "input": {"annualTurnover": "abc"}, "expected": null},
+    {"id": "empty", "input": {"annualTurnover": ""}, "expected": null}
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "dataset": "get-provinces",
+  "function": "getProvinces",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-24",
+    "rect-10-24",
+    "lei-8-25",
+    "dp-270-24"
+  ],
+  "count": 1,
+  "items": [
+    {"id": "all", "input": {}, "expected": [{"code": "AOCDA01", "name": "Cabinda"}, {"code": "AOZRE02", "name": "Zaire"}, {"code": "AOUGE03", "name": "Uíge"}, {"code": "AOBGO04", "name": "Bengo"}, {"code": "AOLDA05", "name": "Luanda"}, {"code": "AOIBE06", "name": "Icolo e Bengo"}, {"code": "AOCNO07", "name": "Cuanza-Norte"}, {"code": "AOCSU08", "name": "Cuanza-Sul"}, {"code": "AOMJE09", "name": "Malanje"}, {"code": "AOLNO10", "name": "Lunda-Norte"}, {"code": "AOLSU11", "name": "Lunda-Sul"}, {"code": "AOMCO12", "name": "Moxico"}, {"code": "AOMLE13", "name": "Moxico Leste"}, {"code": "AOBIE14", "name": "Bié"}, {"code": "AOHBO15", "name": "Huambo"}, {"code": "AOBLA16", "name": "Benguela"}, {"code": "AONBE17", "name": "Namibe"}, {"code": "AOHLA18", "name": "Huíla"}, {"code": "AOCNE19", "name": "Cunene"}, {"code": "AOCGO20", "name": "Cubango"}, {"code": "AOCDO21", "name": "Cuando"}]}
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "dataset": "get-banks",
+  "function": "getBanks",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "bna-ifa-2026-09",
+    "aviso-bna-6-15"
+  ],
+  "count": 1,
+  "items": [
+    {"id": "all", "input": {}, "expected": [{"code": "ACCESS", "ibanBankCode": "0058"}, {"code": "ABO", "ibanBankCode": "0072"}, {"code": "BAI", "ibanBankCode": "0040"}, {"code": "BCA", "ibanBankCode": "0043"}, {"code": "BCGA", "ibanBankCode": "0004"}, {"code": "BCH", "ibanBankCode": "0059"}, {"code": "BCI", "ibanBankCode": "0005"}, {"code": "BCS", "ibanBankCode": "0070"}, {"code": "BDA", "ibanBankCode": "0054"}, {"code": "BE", "ibanBankCode": "0045"}, {"code": "BFA", "ibanBankCode": "0006"}, {"code": "BIC", "ibanBankCode": "0051"}, {"code": "BIR", "ibanBankCode": "0067"}, {"code": "KEVE", "ibanBankCode": "0047"}, {"code": "BMA", "ibanBankCode": "0055"}, {"code": "BNI", "ibanBankCode": "0052"}, {"code": "BOCLB", "ibanBankCode": "0071"}, {"code": "BPC", "ibanBankCode": "0010"}, {"code": "BSOL", "ibanBankCode": "0044"}, {"code": "BVB", "ibanBankCode": "0062"}, {"code": "SBA", "ibanBankCode": "0060"}, {"code": "YETU", "ibanBankCode": "0066"}]}
+  ]
+}

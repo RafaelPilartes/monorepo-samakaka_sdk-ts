@@ -33,6 +33,11 @@ function expectPartialMatch(actual: unknown, expected: unknown): void {
   else expect(actual).toBe(expected);
 }
 
+it('every public function has a vector file', () => {
+  const covered = vectorFiles.map(({ content }) => content.function);
+  expect(covered.sort()).toEqual([...publicFunctions.keys()].sort());
+});
+
 describe.each(vectorFiles)('$name', ({ name, content }) => {
   it('has a valid envelope', () => {
     expect(content.dataset).toBe(name);

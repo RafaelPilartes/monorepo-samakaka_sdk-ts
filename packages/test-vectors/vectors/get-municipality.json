@@ -1,0 +1,21 @@
+{
+  "dataset": "get-municipality",
+  "function": "getMunicipality",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-24",
+    "rect-10-24",
+    "lei-8-25",
+    "dp-270-24"
+  ],
+  "count": 6,
+  "items": [
+    {"id": "by-code", "input": {"codeOrSlug": "AOCDA0102"}, "expected": {"code": "AOCDA0102", "name": "Cacongo", "provinceCode": "AOCDA01"}},
+    {"id": "by-slug", "input": {"codeOrSlug": "mbanza-kongo"}, "expected": {"code": "AOZRE0202"}},
+    {"id": "by-slug-and-province", "input": {"codeOrSlug": "mbanza-kongo", "provinceCode": "AOZRE02"}, "expected": {"code": "AOZRE0202"}},
+    {"id": "other-province", "input": {"codeOrSlug": "mbanza-kongo", "provinceCode": "AOLDA05"}, "expected": null},
+    {"id": "same-slug-as-province", "input": {"codeOrSlug": "huambo"}, "expected": {"code": "AOHBO1502"}},
+    {"id": "unknown", "input": {"codeOrSlug": "lisboa"}, "expected": null}
+  ]
+}

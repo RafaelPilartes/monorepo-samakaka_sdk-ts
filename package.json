@@ -15,6 +15,7 @@
     "typecheck": "turbo typecheck",
     "test": "turbo test",
     "check": "turbo lint typecheck test",
+    "vectors:generate": "pnpm --filter @samakaka-sdk/test-vectors generate",
     "clean": "turbo clean && rm -rf node_modules",
     "format": "prettier --write . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",
     "format:check": "prettier --check . --ignore-path .gitignore --ignore-path .prettierignore --ignore-path .git/info/exclude",

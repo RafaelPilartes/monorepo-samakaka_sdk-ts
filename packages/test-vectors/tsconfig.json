@@ -1,0 +1,5 @@
+{
+  "extends": "@samakaka-sdk/config/tsconfig",
+  "compilerOptions": { "types": ["node"], "allowImportingTsExtensions": true },
+  "include": ["scripts", "test"]
+}

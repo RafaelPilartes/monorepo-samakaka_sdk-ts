@@ -1,0 +1,21 @@
+{
+  "dataset": "get-easter-sunday",
+  "function": "getEasterSunday",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-10-11",
+    "lei-11-18"
+  ],
+  "count": 8,
+  "items": [
+    {"id": "year-1961", "input": {"year": 1961}, "expected": "1961-04-02"},
+    {"id": "year-2000", "input": {"year": 2000}, "expected": "2000-04-23"},
+    {"id": "year-2008", "input": {"year": 2008}, "expected": "2008-03-23"},
+    {"id": "year-2019", "input": {"year": 2019}, "expected": "2019-04-21"},
+    {"id": "year-2024", "input": {"year": 2024}, "expected": "2024-03-31"},
+    {"id": "year-2026", "input": {"year": 2026}, "expected": "2026-04-05"},
+    {"id": "year-2030", "input": {"year": 2030}, "expected": "2030-04-21"},
+    {"id": "year-2038", "input": {"year": 2038}, "expected": "2038-04-25"}
+  ]
+}

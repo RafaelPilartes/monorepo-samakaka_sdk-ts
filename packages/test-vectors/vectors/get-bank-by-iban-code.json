@@ -1,0 +1,37 @@
+{
+  "dataset": "get-bank-by-iban-code",
+  "function": "getBankByIbanCode",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "bna-ifa-2026-09",
+    "aviso-bna-6-15"
+  ],
+  "count": 24,
+  "items": [
+    {"id": "bank-access", "input": {"code": "0058"}, "expected": {"code": "ACCESS"}},
+    {"id": "bank-abo", "input": {"code": "0072"}, "expected": {"code": "ABO"}},
+    {"id": "bank-bai", "input": {"code": "0040"}, "expected": {"code": "BAI"}},
+    {"id": "bank-bca", "input": {"code": "0043"}, "expected": {"code": "BCA"}},
+    {"id": "bank-bcga", "input": {"code": "0004"}, "expected": {"code": "BCGA"}},
+    {"id": "bank-bch", "input": {"code": "0059"}, "expected": {"code": "BCH"}},
+    {"id": "bank-bci", "input": {"code": "0005"}, "expected": {"code": "BCI"}},
+    {"id": "bank-bcs", "input": {"code": "0070"}, "expected": {"code": "BCS"}},
+    {"id": "bank-bda", "input": {"code": "0054"}, "expected": {"code": "BDA"}},
+    {"id": "bank-be", "input": {"code": "0045"}, "expected": {"code": "BE"}},
+    {"id": "bank-bfa", "input": {"code": "0006"}, "expected": {"code": "BFA"}},
+    {"id": "bank-bic", "input": {"code": "0051"}, "expected": {"code": "BIC"}},
+    {"id": "bank-bir", "input": {"code": "0067"}, "expected": {"code": "BIR"}},
+    {"id": "bank-keve", "input": {"code": "0047"}, "expected": {"code": "KEVE"}},
+    {"id": "bank-bma", "input": {"code": "0055"}, "expected": {"code": "BMA"}},
+    {"id": "bank-bni", "input": {"code": "0052"}, "expected": {"code": "BNI"}},
+    {"id": "bank-boclb", "input": {"code": "0071"}, "expected": {"code": "BOCLB"}},
+    {"id": "bank-bpc", "input": {"code": "0010"}, "expected": {"code": "BPC"}},
+    {"id": "bank-bsol", "input": {"code": "0044"}, "expected": {"code": "BSOL"}},
+    {"id": "bank-bvb", "input": {"code": "0062"}, "expected": {"code": "BVB"}},
+    {"id": "bank-sba", "input": {"code": "0060"}, "expected": {"code": "SBA"}},
+    {"id": "bank-yetu", "input": {"code": "0066"}, "expected": {"code": "YETU"}},
+    {"id": "unknown", "input": {"code": "9999"}, "expected": null},
+    {"id": "without-leading-zeros", "input": {"code": "40"}, "expected": null}
+  ]
+}

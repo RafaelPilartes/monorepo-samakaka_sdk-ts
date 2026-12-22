@@ -1,0 +1,2153 @@
+{
+  "dataset": "get-holidays",
+  "function": "getHolidays",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-10-11",
+    "lei-11-18"
+  ],
+  "count": 25,
+  "items": [
+    {
+      "id": "year-2019",
+      "input": {
+        "year": 2019
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2019-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-03-04",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2019-03-05",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-04-05",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2019-04-19",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-09-16",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2019-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2019-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2019-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2020",
+      "input": {
+        "year": 2020
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2020-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-02-03",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2020-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-02-24",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2020-02-25",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-04-10",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-09-18",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2020-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2020-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2020-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2021",
+      "input": {
+        "year": 2021
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2021-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-02-05",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-02-15",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-02-16",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-03-22",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-04-02",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-11-01",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-11-12",
+            "ruleId": "independence-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2021-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2021-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2022",
+      "input": {
+        "year": 2022
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2022-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-02-28",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2022-03-01",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-03-07",
+            "ruleId": "womens-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2022-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-04-15",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2022-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2022-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2023",
+      "input": {
+        "year": 2023
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2023-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-02-20",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-02-21",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-03-24",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-04-03",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-04-07",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-11-03",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2023-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2023-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2024",
+      "input": {
+        "year": 2024
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2024-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-02-12",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2024-02-13",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-03-29",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-04-05",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2024-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-09-16",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2024-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2024-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2024-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2025",
+      "input": {
+        "year": 2025
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2025-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-02-03",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-03-03",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-03-04",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-04-18",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-05-02",
+            "ruleId": "workers-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-11-10",
+            "ruleId": "independence-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2025-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2025-12-26",
+            "ruleId": "christmas",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2026",
+      "input": {
+        "year": 2026
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2026-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-01-02",
+            "ruleId": "new-year",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2026-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-02-16",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2026-02-17",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-04-03",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-09-18",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2026-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2026-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2026-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2027",
+      "input": {
+        "year": 2027
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2027-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-02-05",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-02-08",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-02-09",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-03-22",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-03-26",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-11-01",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-11-12",
+            "ruleId": "independence-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2027-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2027-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2028",
+      "input": {
+        "year": 2028
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2028-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-02-28",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-02-29",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-03-24",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-04-03",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-04-14",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-11-03",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2028-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2028-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2029",
+      "input": {
+        "year": 2029
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2029-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-02-12",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-02-13",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-03-09",
+            "ruleId": "womens-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-03-30",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-04-30",
+            "ruleId": "workers-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-12-24",
+            "ruleId": "christmas",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2029-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2029-12-31",
+            "ruleId": "new-year",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "year-2030",
+      "input": {
+        "year": 2030
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2030-01-01",
+            "ruleId": "new-year",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-02-04",
+            "ruleId": "armed-struggle-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-03-04",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2030-03-05",
+            "ruleId": "carnival",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-03-08",
+            "ruleId": "womens-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-03-23",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-04-04",
+            "ruleId": "peace-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-04-05",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2030-04-19",
+            "ruleId": "good-friday",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-05-01",
+            "ruleId": "workers-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-09-16",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2030-09-17",
+            "ruleId": "national-heroes-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-11-02",
+            "ruleId": "all-souls-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-11-11",
+            "ruleId": "independence-day",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-12-24",
+            "ruleId": "christmas-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          },
+          {
+            "date": "2030-12-25",
+            "ruleId": "christmas",
+            "type": "holiday",
+            "startsAt": null,
+            "isBridge": false
+          },
+          {
+            "date": "2030-12-31",
+            "ruleId": "new-years-eve-afternoon",
+            "type": "work-suspension",
+            "startsAt": "12:30",
+            "isBridge": false
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2019",
+      "input": {
+        "year": 2019,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2019-03-04",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2019-04-05",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2019-09-16",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2020",
+      "input": {
+        "year": 2020,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2020-02-03",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2020-02-24",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2020-09-18",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2021",
+      "input": {
+        "year": 2021,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2021-02-05",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-02-15",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-03-22",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-11-01",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2021-11-12",
+            "ruleId": "independence-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2022",
+      "input": {
+        "year": 2022,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2022-02-28",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2022-03-07",
+            "ruleId": "womens-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2023",
+      "input": {
+        "year": 2023,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2023-02-20",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-03-24",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-04-03",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2023-11-03",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2024",
+      "input": {
+        "year": 2024,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2024-02-12",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2024-04-05",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2024-09-16",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2025",
+      "input": {
+        "year": 2025,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2025-02-03",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-03-03",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-05-02",
+            "ruleId": "workers-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-11-10",
+            "ruleId": "independence-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2025-12-26",
+            "ruleId": "christmas",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2026",
+      "input": {
+        "year": 2026,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2026-01-02",
+            "ruleId": "new-year",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2026-02-16",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2026-09-18",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2027",
+      "input": {
+        "year": 2027,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2027-02-05",
+            "ruleId": "armed-struggle-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-02-08",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-03-22",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-11-01",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2027-11-12",
+            "ruleId": "independence-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2028",
+      "input": {
+        "year": 2028,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2028-02-28",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-03-24",
+            "ruleId": "southern-africa-liberation-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-04-03",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2028-11-03",
+            "ruleId": "all-souls-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2029",
+      "input": {
+        "year": 2029,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2029-02-12",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-03-09",
+            "ruleId": "womens-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-04-30",
+            "ruleId": "workers-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-12-24",
+            "ruleId": "christmas",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2029-12-31",
+            "ruleId": "new-year",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "bridges-2030",
+      "input": {
+        "year": 2030,
+        "options": {
+          "include": [
+            "bridge"
+          ]
+        }
+      },
+      "expected": {
+        "error": null,
+        "holidays": [
+          {
+            "date": "2030-03-04",
+            "ruleId": "carnival",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2030-04-05",
+            "ruleId": "peace-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          },
+          {
+            "date": "2030-09-16",
+            "ruleId": "national-heroes-day",
+            "type": "bridge",
+            "startsAt": null,
+            "isBridge": true
+          }
+        ]
+      }
+    },
+    {
+      "id": "unsupported-year",
+      "input": {
+        "year": 2018
+      },
+      "expected": {
+        "error": "unsupported_year",
+        "holidays": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "is-holiday",
+  "function": "isHoliday",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-10-11",
+    "lei-11-18"
+  ],
+  "count": 9,
+  "items": [
+    {"id": "holiday", "input": {"date": "2026-11-11"}, "expected": true},
+    {"id": "bridge", "input": {"date": "2026-02-16"}, "expected": false},
+    {"id": "weekday", "input": {"date": "2026-12-22"}, "expected": false},
+    {"id": "saturday", "input": {"date": "2026-12-19"}, "expected": false},
+    {"id": "christmas-eve", "input": {"date": "2026-12-24"}, "expected": false},
+    {"id": "christmas-eve-with-bridge", "input": {"date": "2029-12-24"}, "expected": false},
+    {"id": "holiday-on-sunday", "input": {"date": "2026-03-08"}, "expected": true},
+    {"id": "good-friday", "input": {"date": "2026-04-03"}, "expected": true},
+    {"id": "celebration", "input": {"date": "2026-05-25"}, "expected": false}
+  ]
+}

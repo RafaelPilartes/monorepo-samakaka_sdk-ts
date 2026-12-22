@@ -1,0 +1,19 @@
+{
+  "dataset": "get-parent-chain",
+  "function": "getParentChain",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-24",
+    "rect-10-24",
+    "lei-8-25",
+    "dp-270-24"
+  ],
+  "count": 4,
+  "items": [
+    {"id": "province", "input": {"code": "AOCDA01"}, "expected": {"province": {"code": "AOCDA01"}, "municipality": null, "commune": null}},
+    {"id": "municipality", "input": {"code": "AOCDA0102"}, "expected": {"province": {"code": "AOCDA01"}, "municipality": {"code": "AOCDA0102"}, "commune": null}},
+    {"id": "commune", "input": {"code": "AOCDA010201"}, "expected": {"province": {"code": "AOCDA01"}, "municipality": {"code": "AOCDA0102"}, "commune": {"code": "AOCDA010201"}}},
+    {"id": "unknown", "input": {"code": "AOXXX99"}, "expected": null}
+  ]
+}

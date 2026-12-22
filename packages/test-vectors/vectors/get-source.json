@@ -1,0 +1,14 @@
+{
+  "dataset": "get-source",
+  "function": "getSource",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-24"
+  ],
+  "count": 2,
+  "items": [
+    {"id": "by-id", "input": {"id": "lei-14-24"}, "expected": {"id": "lei-14-24", "kind": "law", "publishedOn": "2024-09-05"}},
+    {"id": "unknown", "input": {"id": "lei-0-00"}, "expected": null}
+  ]
+}

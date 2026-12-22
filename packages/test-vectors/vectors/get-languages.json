@@ -1,0 +1,14 @@
+{
+  "dataset": "get-languages",
+  "function": "getLanguages",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "cra-2010",
+    "res-3-87"
+  ],
+  "count": 1,
+  "items": [
+    {"id": "all", "input": {}, "expected": [{"id": "portuguese", "status": "official"}, {"id": "kikongo", "status": "national"}, {"id": "kimbundu", "status": "national"}, {"id": "cokwe", "status": "national"}, {"id": "umbundu", "status": "national"}, {"id": "mbunda", "status": "national"}, {"id": "oxikwanyama", "status": "national"}]}
+  ]
+}

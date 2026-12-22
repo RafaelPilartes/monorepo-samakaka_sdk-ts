@@ -1,0 +1,13 @@
+{
+  "dataset": "get-phone-prefixes",
+  "function": "getPhonePrefixes",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "dp-181-19"
+  ],
+  "count": 1,
+  "items": [
+    {"id": "all", "input": {}, "expected": [{"prefix": "91", "operator": "Movicel"}, {"prefix": "92", "operator": "Unitel"}, {"prefix": "93", "operator": "Unitel"}, {"prefix": "94", "operator": "Unitel"}, {"prefix": "99", "operator": "Movicel"}]}
+  ]
+}

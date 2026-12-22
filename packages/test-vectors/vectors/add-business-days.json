@@ -1,0 +1,23 @@
+{
+  "dataset": "add-business-days",
+  "function": "addBusinessDays",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-10-11",
+    "lei-11-18"
+  ],
+  "count": 10,
+  "items": [
+    {"id": "zero", "input": {"date": "2026-12-25", "days": 0}, "expected": "2026-12-25"},
+    {"id": "next-day", "input": {"date": "2026-12-21", "days": 1}, "expected": "2026-12-22"},
+    {"id": "over-weekend", "input": {"date": "2026-06-05", "days": 1}, "expected": "2026-06-08"},
+    {"id": "over-christmas", "input": {"date": "2026-12-24", "days": 1}, "expected": "2026-12-28"},
+    {"id": "over-carnival-bridge", "input": {"date": "2026-02-13", "days": 1}, "expected": "2026-02-18"},
+    {"id": "from-a-holiday", "input": {"date": "2026-11-11", "days": 1}, "expected": "2026-11-12"},
+    {"id": "backwards", "input": {"date": "2026-12-28", "days": -1}, "expected": "2026-12-24"},
+    {"id": "backwards-over-new-year", "input": {"date": "2027-01-04", "days": -3}, "expected": "2026-12-29"},
+    {"id": "month", "input": {"date": "2026-01-05", "days": 22}, "expected": "2026-02-05"},
+    {"id": "year", "input": {"date": "2026-01-05", "days": 250}, "expected": "2027-01-06"}
+  ]
+}

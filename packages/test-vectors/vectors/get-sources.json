@@ -1,0 +1,11 @@
+{
+  "dataset": "get-sources",
+  "function": "getSources",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [],
+  "count": 1,
+  "items": [
+    {"id": "all", "input": {}, "expected": [{"id": "lei-14-24"}, {"id": "rect-10-24"}, {"id": "lei-8-25"}, {"id": "dp-270-24"}, {"id": "bna-ifa-2026-09"}, {"id": "aviso-bna-6-15"}, {"id": "lei-10-11"}, {"id": "lei-11-18"}, {"id": "lei-3-21"}, {"id": "dp-245-21"}, {"id": "dp-181-19"}, {"id": "dp-157-11"}, {"id": "icao-9303"}, {"id": "cra-2010"}, {"id": "res-3-87"}, {"id": "bna-notas-moedas"}, {"id": "lei-7-20"}, {"id": "aviso-bna-16-20"}, {"id": "lei-20-12"}, {"id": "lei-4-14"}, {"id": "lei-17-15"}, {"id": "lei-1-22"}, {"id": "lei-11-26"}, {"id": "lei-18-14"}, {"id": "lei-28-20"}, {"id": "lei-14-25"}, {"id": "lei-7-19"}, {"id": "lei-14-23"}]}
+  ]
+}

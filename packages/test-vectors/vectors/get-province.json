@@ -1,0 +1,22 @@
+{
+  "dataset": "get-province",
+  "function": "getProvince",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-24",
+    "rect-10-24",
+    "lei-8-25",
+    "dp-270-24"
+  ],
+  "count": 7,
+  "items": [
+    {"id": "by-code", "input": {"codeOrSlug": "AOLDA05"}, "expected": {"code": "AOLDA05", "name": "Luanda"}},
+    {"id": "by-slug", "input": {"codeOrSlug": "luanda"}, "expected": {"code": "AOLDA05", "name": "Luanda"}},
+    {"id": "ignores-case", "input": {"codeOrSlug": " aolda05 "}, "expected": {"code": "AOLDA05", "name": "Luanda"}},
+    {"id": "slug-with-hyphens", "input": {"codeOrSlug": "icolo-e-bengo"}, "expected": {"code": "AOIBE06"}},
+    {"id": "unknown", "input": {"codeOrSlug": "lisboa"}, "expected": null},
+    {"id": "municipality-code", "input": {"codeOrSlug": "AOLDA0501"}, "expected": null},
+    {"id": "empty", "input": {"codeOrSlug": ""}, "expected": null}
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "dataset": "get-vat-rates",
+  "function": "getVatRates",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-23",
+    "lei-7-19",
+    "lei-14-25"
+  ],
+  "count": 3,
+  "items": [
+    {"id": "year-2026", "input": {"onDate": "2026-01-01"}, "expected": [{"id": "vat-general", "rate": "0.14", "conditions": null}, {"id": "vat-simplified-regime", "rate": "0.07", "conditions": "Volume de negócios ou importações do ano anterior >= 25 000 000 Kz e < 350 000 000 Kz"}, {"id": "vat-hospitality", "rate": "0.07", "conditions": "Só para prestadores que cumpram cumulativamente as obrigações do n.º 2 do art. 19.º do CIVA"}, {"id": "vat-basic-food-agri", "rate": "0.05", "conditions": null}, {"id": "vat-industrial-equipment", "rate": "0.05", "conditions": "Mediante procedimento e verificação da AGT da natureza industrial e da finalidade"}, {"id": "vat-cabinda", "rate": "0.01", "conditions": "Excepto os bens do Anexo III do CIVA, que pagam a taxa geral"}]},
+    {"id": "year-2025", "input": {"onDate": "2025-12-31"}, "expected": [{"id": "vat-general"}, {"id": "vat-simplified-regime"}, {"id": "vat-hospitality"}, {"id": "vat-basic-food-agri"}, {"id": "vat-cabinda"}], "note": "Industrial equipment only has a reduced rate from 2026"},
+    {"id": "before-the-first-rate", "input": {"onDate": "2023-12-31"}, "expected": []}
+  ]
+}

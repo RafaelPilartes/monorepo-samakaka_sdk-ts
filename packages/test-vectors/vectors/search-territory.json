@@ -1,0 +1,24 @@
+{
+  "dataset": "search-territory",
+  "function": "searchTerritory",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-24",
+    "rect-10-24",
+    "lei-8-25",
+    "dp-270-24"
+  ],
+  "count": 9,
+  "items": [
+    {"id": "ignores-accents-and-case", "input": {"query": "UIGE"}, "expected": [{"kind": "province", "code": "AOUGE03", "matchedName": "Uíge"}, {"kind": "municipality", "code": "AOUGE0314", "matchedName": "Uíge"}, {"kind": "commune", "code": "AOUGE031401", "matchedName": "Uíge"}]},
+    {"id": "ignores-punctuation", "input": {"query": "cuanza norte"}, "expected": [{"kind": "province", "code": "AOCNO07", "matchedName": "Cuanza-Norte"}]},
+    {"id": "by-alias", "input": {"query": "bondo caia"}, "expected": [{"kind": "commune", "code": "AOCGO200602", "matchedName": "Bondo Caía"}], "note": "Matches the old spelling, kept as an alias"},
+    {"id": "partial", "input": {"query": "cazen"}, "expected": [{"kind": "municipality", "code": "AOLDA0503", "matchedName": "Cazenga"}, {"kind": "municipality", "code": "AOCNO0701", "matchedName": "Cazengo"}, {"kind": "commune", "code": "AOLDA050301", "matchedName": "Cazenga"}]},
+    {"id": "only-provinces", "input": {"query": "lu", "options": {"kinds": ["province"]}}, "expected": [{"kind": "province", "code": "AOLDA05", "matchedName": "Luanda"}, {"kind": "province", "code": "AOLNO10", "matchedName": "Lunda-Norte"}, {"kind": "province", "code": "AOLSU11", "matchedName": "Lunda-Sul"}]},
+    {"id": "only-communes", "input": {"query": "belize", "options": {"kinds": ["commune"]}}, "expected": [{"kind": "commune", "code": "AOCDA010401", "matchedName": "Belize"}]},
+    {"id": "limit", "input": {"query": "ca", "options": {"limit": 3}}, "expected": [{"kind": "province", "code": "AOCDA01", "matchedName": "Cabinda"}, {"kind": "municipality", "code": "AOCDA0101", "matchedName": "Cabinda"}, {"kind": "municipality", "code": "AOCDA0102", "matchedName": "Cacongo"}]},
+    {"id": "empty", "input": {"query": "  "}, "expected": []},
+    {"id": "no-match", "input": {"query": "lisboa"}, "expected": []}
+  ]
+}

@@ -1,0 +1,250 @@
+{
+  "dataset": "calculate-irt-group-a",
+  "function": "calculateIrtGroupA",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-25"
+  ],
+  "count": 21,
+  "items": [
+    {
+      "id": "income-0",
+      "input": {
+        "taxableIncome": "0",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "0.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-100000",
+      "input": {
+        "taxableIncome": "100000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "0.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-150000",
+      "input": {
+        "taxableIncome": "150000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "0.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-150000-01",
+      "input": {
+        "taxableIncome": "150000.01",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "12500.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-150001",
+      "input": {
+        "taxableIncome": "150001",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "12500.16",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-200000",
+      "input": {
+        "taxableIncome": "200000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "20500.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-200001",
+      "input": {
+        "taxableIncome": "200001",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "31250.18",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-250000",
+      "input": {
+        "taxableIncome": "250000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "40250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-500000",
+      "input": {
+        "taxableIncome": "500000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "87250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-1000000",
+      "input": {
+        "taxableIncome": "1000000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "187250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-2500000",
+      "input": {
+        "taxableIncome": "2500000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "517250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-5000000",
+      "input": {
+        "taxableIncome": "5000000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "1117250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-10000000",
+      "input": {
+        "taxableIncome": "10000000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "2342250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "income-12000000",
+      "input": {
+        "taxableIncome": "12000000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": null,
+        "tax": "2842250.00",
+        "tableId": "irt-group-a-2026"
+      }
+    },
+    {
+      "id": "invalid-amount-1",
+      "input": {
+        "taxableIncome": "-1",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": "invalid_amount"
+      }
+    },
+    {
+      "id": "invalid-amount-2",
+      "input": {
+        "taxableIncome": "1.234",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": "invalid_amount"
+      }
+    },
+    {
+      "id": "invalid-amount-3",
+      "input": {
+        "taxableIncome": "150 000",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": "invalid_amount"
+      }
+    },
+    {
+      "id": "invalid-amount-4",
+      "input": {
+        "taxableIncome": "150000,00",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": "invalid_amount"
+      }
+    },
+    {
+      "id": "invalid-amount-5",
+      "input": {
+        "taxableIncome": "abc",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": "invalid_amount"
+      }
+    },
+    {
+      "id": "invalid-amount-6",
+      "input": {
+        "taxableIncome": "",
+        "onDate": "2026-01-01"
+      },
+      "expected": {
+        "error": "invalid_amount"
+      }
+    },
+    {
+      "id": "before-the-first-table",
+      "input": {
+        "taxableIncome": "250000",
+        "onDate": "2025-12-31"
+      },
+      "expected": {
+        "error": "unsupported_date"
+      }
+    }
+  ]
+}

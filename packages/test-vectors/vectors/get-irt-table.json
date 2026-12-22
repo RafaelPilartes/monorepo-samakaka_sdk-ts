@@ -1,0 +1,14 @@
+{
+  "dataset": "get-irt-table",
+  "function": "getIrtTable",
+  "schemaVersion": 1,
+  "updatedOn": "2026-12-22",
+  "sourceIds": [
+    "lei-14-25"
+  ],
+  "count": 2,
+  "items": [
+    {"id": "in-force", "input": {"onDate": "2026-01-01"}, "expected": {"id": "irt-group-a-2026", "legalBasis": "lei-14-25"}},
+    {"id": "before-the-first-table", "input": {"onDate": "2025-12-31"}, "expected": null}
+  ]
+}
