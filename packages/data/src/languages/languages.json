@@ -1,0 +1,15 @@
+{
+  "dataset": "languages",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["cra-2010", "res-3-87"],
+  "count": 7,
+  "items": [
+    {"id": "portuguese", "name": "Português", "iso6393": "por", "status": "official", "legalBasis": "cra-2010"},
+    {"id": "kikongo", "name": "Kikongo", "iso6393": null, "status": "national", "legalBasis": "res-3-87"},
+    {"id": "kimbundu", "name": "Kimbundu", "aliases": ["Kimbundú"], "iso6393": "kmb", "status": "national", "legalBasis": "res-3-87"},
+    {"id": "cokwe", "name": "Cokwe", "aliases": ["Cokwé", "Chokwe"], "iso6393": "cjk", "status": "national", "legalBasis": "res-3-87"},
+    {"id": "umbundu", "name": "Umbundu", "iso6393": "umb", "status": "national", "legalBasis": "res-3-87"},
+    {"id": "mbunda", "name": "Mbunda", "iso6393": null, "status": "national", "legalBasis": "res-3-87"},
+    {"id": "oxikwanyama", "name": "Oxikwanyama", "aliases": ["Kwanyama"], "iso6393": "kua", "status": "national", "legalBasis": "res-3-87"}
+  ]
+}

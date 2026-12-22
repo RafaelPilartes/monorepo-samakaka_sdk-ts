@@ -1,0 +1,14 @@
+{
+  "dataset": "vat-rates",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["lei-14-23", "lei-7-19", "lei-14-25"],
+  "count": 6,
+  "items": [
+    {"id": "vat-general", "rate": "0.14", "appliesTo": "Importações, transmissões de bens e prestações de serviços (taxa geral)", "conditions": null, "validFrom": "2024-01-01", "validTo": null, "legalBasis": "lei-14-23"},
+    {"id": "vat-simplified-regime", "rate": "0.07", "appliesTo": "Sujeitos passivos do regime simplificado", "conditions": "Volume de negócios ou importações do ano anterior >= 25 000 000 Kz e < 350 000 000 Kz", "validFrom": "2024-01-01", "validTo": null, "legalBasis": "lei-14-23"},
+    {"id": "vat-hospitality", "rate": "0.07", "appliesTo": "Prestações de serviços de hotelaria e restauração", "conditions": "Só para prestadores que cumpram cumulativamente as obrigações do n.º 2 do art. 19.º do CIVA", "validFrom": "2024-01-01", "validTo": null, "legalBasis": "lei-14-23"},
+    {"id": "vat-basic-food-agri", "rate": "0.05", "appliesTo": "Bens alimentares de amplo consumo e insumos agrícolas dos Anexos I e II do CIVA", "conditions": null, "validFrom": "2024-01-01", "validTo": null, "legalBasis": "lei-14-23"},
+    {"id": "vat-industrial-equipment", "rate": "0.05", "appliesTo": "Importação ou transmissão de equipamentos industriais pelo fabricante", "conditions": "Mediante procedimento e verificação da AGT da natureza industrial e da finalidade", "validFrom": "2026-01-01", "validTo": null, "legalBasis": "lei-14-25"},
+    {"id": "vat-cabinda", "rate": "0.01", "appliesTo": "Importações e transmissões de bens no regime tributário especial da Província de Cabinda", "conditions": "Excepto os bens do Anexo III do CIVA, que pagam a taxa geral", "validFrom": "2024-01-01", "validTo": null, "legalBasis": "lei-14-23"}
+  ]
+}

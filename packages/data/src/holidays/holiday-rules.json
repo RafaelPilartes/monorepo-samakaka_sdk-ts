@@ -1,0 +1,30 @@
+{
+  "dataset": "holiday-rules",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["lei-10-11", "lei-11-18"],
+  "count": 22,
+  "items": [
+    {"id": "new-year", "name": "Dia do Ano Novo", "type": "holiday", "kind": "fixed", "month": 1, "day": 1, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "armed-struggle-day", "name": "Dia do Início da Luta Armada de Libertação Nacional", "type": "holiday", "kind": "fixed", "month": 2, "day": 4, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "womens-day", "name": "Dia Internacional da Mulher", "type": "holiday", "kind": "fixed", "month": 3, "day": 8, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "southern-africa-liberation-day", "name": "Dia da Libertação da África Austral", "type": "holiday", "kind": "fixed", "month": 3, "day": 23, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2018-09-28", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "carnival", "name": "Dia do Carnaval", "type": "holiday", "kind": "easter-offset", "month": null, "day": null, "easterOffset": -47, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "peace-day", "name": "Dia da Paz e da Reconciliação Nacional", "type": "holiday", "kind": "fixed", "month": 4, "day": 4, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "good-friday", "name": "Sexta-Feira Santa", "type": "holiday", "kind": "easter-offset", "month": null, "day": null, "easterOffset": -2, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "workers-day", "name": "Dia Internacional do Trabalhador", "type": "holiday", "kind": "fixed", "month": 5, "day": 1, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "national-heroes-day", "name": "Dia do Fundador da Nação e do Herói Nacional", "type": "holiday", "kind": "fixed", "month": 9, "day": 17, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "all-souls-day", "name": "Dia dos Finados", "type": "holiday", "kind": "fixed", "month": 11, "day": 2, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "independence-day", "name": "Dia da Independência", "type": "holiday", "kind": "fixed", "month": 11, "day": 11, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "christmas", "name": "Dia de Natal e da Família", "type": "holiday", "kind": "fixed", "month": 12, "day": 25, "easterOffset": null, "startsAt": null, "bridgeEligible": true, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "christmas-eve-afternoon", "name": "Véspera do Dia de Natal (tarde)", "type": "work-suspension", "kind": "fixed", "month": 12, "day": 24, "easterOffset": null, "startsAt": "12:30", "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-10-11"},
+    {"id": "new-years-eve-afternoon", "name": "Véspera do Ano Novo (tarde)", "type": "work-suspension", "kind": "fixed", "month": 12, "day": 31, "easterOffset": null, "startsAt": "12:30", "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-10-11"},
+    {"id": "colonial-repression-martyrs-day", "name": "Dia dos Mártires da Repressão Colonial", "type": "celebration", "kind": "fixed", "month": 1, "day": 4, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "veterans-day", "name": "Dia do Antigo Combatente e Veterano da Pátria", "type": "celebration", "kind": "fixed", "month": 1, "day": 15, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2018-09-28", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "angolan-women-day", "name": "Dia da Mulher Angolana", "type": "celebration", "kind": "fixed", "month": 3, "day": 2, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "armed-struggle-expansion-day", "name": "Dia da Expansão da Luta Armada de Libertação Nacional", "type": "celebration", "kind": "fixed", "month": 3, "day": 15, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "angolan-youth-day", "name": "Dia da Juventude Angolana", "type": "celebration", "kind": "fixed", "month": 4, "day": 14, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "africa-day", "name": "Dia de África", "type": "celebration", "kind": "fixed", "month": 5, "day": 25, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "childrens-day", "name": "Dia Internacional da Criança", "type": "celebration", "kind": "fixed", "month": 6, "day": 1, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"},
+    {"id": "human-rights-day", "name": "Dia Internacional dos Direitos Humanos", "type": "celebration", "kind": "fixed", "month": 12, "day": 10, "easterOffset": null, "startsAt": null, "bridgeEligible": false, "validFrom": "2011-02-16", "validTo": null, "legalBasis": "lei-11-18"}
+  ]
+}

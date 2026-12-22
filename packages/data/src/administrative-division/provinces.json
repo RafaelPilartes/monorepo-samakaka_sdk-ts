@@ -1,0 +1,29 @@
+{
+  "dataset": "provinces",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["lei-14-24", "rect-10-24", "lei-8-25", "dp-270-24"],
+  "count": 21,
+  "items": [
+    {"code": "AOCDA01", "name": "Cabinda", "slug": "cabinda", "seatMunicipalityCode": "AOCDA0101"},
+    {"code": "AOZRE02", "name": "Zaire", "slug": "zaire", "seatMunicipalityCode": "AOZRE0202"},
+    {"code": "AOUGE03", "name": "Uíge", "slug": "uige", "seatMunicipalityCode": "AOUGE0314"},
+    {"code": "AOBGO04", "name": "Bengo", "slug": "bengo", "seatMunicipalityCode": "AOBGO0401"},
+    {"code": "AOLDA05", "name": "Luanda", "slug": "luanda", "seatMunicipalityCode": "AOLDA0501"},
+    {"code": "AOIBE06", "name": "Icolo e Bengo", "slug": "icolo-e-bengo", "seatMunicipalityCode": "AOIBE0601"},
+    {"code": "AOCNO07", "name": "Cuanza-Norte", "slug": "cuanza-norte", "seatMunicipalityCode": "AOCNO0701"},
+    {"code": "AOCSU08", "name": "Cuanza-Sul", "slug": "cuanza-sul", "seatMunicipalityCode": "AOCSU0801"},
+    {"code": "AOMJE09", "name": "Malanje", "slug": "malanje", "seatMunicipalityCode": "AOMJE0902"},
+    {"code": "AOLNO10", "name": "Lunda-Norte", "slug": "lunda-norte", "seatMunicipalityCode": "AOLNO1002"},
+    {"code": "AOLSU11", "name": "Lunda-Sul", "slug": "lunda-sul", "seatMunicipalityCode": "AOLSU1101"},
+    {"code": "AOMCO12", "name": "Moxico", "slug": "moxico", "seatMunicipalityCode": "AOMCO1201"},
+    {"code": "AOMLE13", "name": "Moxico Leste", "slug": "moxico-leste", "seatMunicipalityCode": "AOMLE1301"},
+    {"code": "AOBIE14", "name": "Bié", "slug": "bie", "seatMunicipalityCode": "AOBIE1403"},
+    {"code": "AOHBO15", "name": "Huambo", "slug": "huambo", "seatMunicipalityCode": "AOHBO1502"},
+    {"code": "AOBLA16", "name": "Benguela", "slug": "benguela", "seatMunicipalityCode": "AOBLA1601"},
+    {"code": "AONBE17", "name": "Namibe", "slug": "namibe", "seatMunicipalityCode": "AONBE1701"},
+    {"code": "AOHLA18", "name": "Huíla", "slug": "huila", "seatMunicipalityCode": "AOHLA1804"},
+    {"code": "AOCNE19", "name": "Cunene", "slug": "cunene", "seatMunicipalityCode": "AOCNE1902"},
+    {"code": "AOCGO20", "name": "Cubango", "slug": "cubango", "seatMunicipalityCode": "AOCGO2001"},
+    {"code": "AOCDO21", "name": "Cuando", "slug": "cuando", "seatMunicipalityCode": "AOCDO2103"}
+  ]
+}

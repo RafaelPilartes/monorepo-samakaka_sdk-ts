@@ -1,0 +1,45 @@
+import { describe, expect, it } from 'vitest';
+
+import { expectedHolidaysByYear, sources } from '../src';
+import { datasetFiles } from './support/dataset-files';
+
+const knownSourceIds = new Set(sources.items.map(({ id }) => id));
+
+function isIsoDate(value: string): boolean {
+  const date = new Date(value);
+  return !Number.isNaN(date.getTime()) && date.toISOString().slice(0, 10) === value;
+}
+
+describe('dataset files', () => {
+  it('finds the 15 enveloped files', () => {
+    expect(datasetFiles).toHaveLength(15);
+  });
+
+  it.each(datasetFiles)('$name has a valid envelope', ({ name, content }) => {
+    expect(content.dataset).toBe(name);
+    expect(content.count).toBe(content.items.length);
+    expect(content.updatedOn).toSatisfy(isIsoDate);
+    expect(content.sourceIds.filter((id) => !knownSourceIds.has(id))).toEqual([]);
+  });
+
+  it.each(datasetFiles)('$name cites only the sources in its envelope', ({ content }) => {
+    const cited = content.items.flatMap(({ legalBasis = [] }) => legalBasis);
+    expect(cited.filter((id) => !content.sourceIds.includes(id))).toEqual([]);
+    expect(cited.filter((id) => !knownSourceIds.has(id))).toEqual([]);
+  });
+
+  it('expected-by-year has a note and years instead of the envelope', () => {
+    expect(Object.keys(expectedHolidaysByYear)).toEqual(['note', 'years']);
+  });
+});
+
+describe('sources', () => {
+  it('has unique ids', () => {
+    expect(knownSourceIds.size).toBe(sources.items.length);
+  });
+
+  it('is fully used by the datasets', () => {
+    const usedSourceIds = new Set(datasetFiles.flatMap(({ content }) => content.sourceIds));
+    expect([...knownSourceIds].filter((id) => !usedSourceIds.has(id))).toEqual([]);
+  });
+});

@@ -1,0 +1,30 @@
+{
+  "dataset": "banks",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["bna-ifa-2026-09", "aviso-bna-6-15"],
+  "count": 22,
+  "items": [
+    {"code": "ACCESS", "name": "Access Bank Angola, S.A.", "bnaRegistrationNumber": "58", "ibanBankCode": "0058", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "ABO", "name": "African Bank of Oman, S.A.", "bnaRegistrationNumber": "72", "ibanBankCode": "0072", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BAI", "name": "Banco Angolano de Investimentos, S.A.", "bnaRegistrationNumber": "40", "ibanBankCode": "0040", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BCA", "name": "Banco Comercial Angolano, S.A.", "bnaRegistrationNumber": "43", "ibanBankCode": "0043", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BCGA", "name": "Banco Caixa Geral Angola, S.A.", "bnaRegistrationNumber": "4", "ibanBankCode": "0004", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BCH", "name": "Banco Comercial do Huambo, S.A.", "bnaRegistrationNumber": "59", "ibanBankCode": "0059", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BCI", "name": "Banco de Comércio e Indústria, S.A.", "bnaRegistrationNumber": "5", "ibanBankCode": "0005", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BCS", "name": "Banco de Crédito do Sul, S.A.", "bnaRegistrationNumber": "70", "ibanBankCode": "0070", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BDA", "name": "Banco de Desenvolvimento de Angola, S.A.", "bnaRegistrationNumber": "54", "ibanBankCode": "0054", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BE", "name": "Banco Económico, S.A.", "bnaRegistrationNumber": "45", "ibanBankCode": "0045", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BFA", "name": "Banco de Fomento Angola, S.A.", "bnaRegistrationNumber": "6", "ibanBankCode": "0006", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BIC", "name": "Banco BIC, S.A.", "bnaRegistrationNumber": "51", "ibanBankCode": "0051", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BIR", "name": "Banco de Investimento Rural, S.A.", "bnaRegistrationNumber": "67", "ibanBankCode": "0067", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "KEVE", "name": "Banco Keve, S.A.", "bnaRegistrationNumber": "47", "ibanBankCode": "0047", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BMA", "name": "Banco Millennium Atlântico, S.A.", "bnaRegistrationNumber": "55", "ibanBankCode": "0055", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BNI", "name": "Banco de Negócios Internacional, S.A.", "bnaRegistrationNumber": "52", "ibanBankCode": "0052", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BOCLB", "name": "Banco da China Limitada – Sucursal em Luanda", "bnaRegistrationNumber": "71", "ibanBankCode": "0071", "ibanBankCodeStatus": "derived", "status": "authorized"},
+    {"code": "BPC", "name": "Banco de Poupança e Crédito, S.A.", "bnaRegistrationNumber": "10", "ibanBankCode": "0010", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BSOL", "name": "Banco Sol, S.A.", "bnaRegistrationNumber": "44", "ibanBankCode": "0044", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "BVB", "name": "Banco Valor, S.A.", "bnaRegistrationNumber": "62", "ibanBankCode": "0062", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "SBA", "name": "Standard Bank de Angola, S.A.", "bnaRegistrationNumber": "60", "ibanBankCode": "0060", "ibanBankCodeStatus": "observed", "status": "authorized"},
+    {"code": "YETU", "name": "Banco Yetu, S.A.", "bnaRegistrationNumber": "66", "ibanBankCode": "0066", "ibanBankCodeStatus": "observed", "status": "authorized"}
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "dataset": "banknotes-and-coins",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["bna-notas-moedas", "lei-7-20", "aviso-bna-16-20", "lei-20-12", "lei-4-14", "lei-17-15", "lei-1-22", "lei-11-26"],
+  "count": 14,
+  "items": [
+    {"id": "note-200-2020", "kind": "banknote", "faceValue": "200", "currency": "AOA", "series": "2020", "color": "Azul", "widthMm": 120, "heightMm": 62, "substrate": "polymer", "circulationFrom": "2020-07-30", "inCirculation": true, "legalBasis": "lei-7-20"},
+    {"id": "note-500-2020", "kind": "banknote", "faceValue": "500", "currency": "AOA", "series": "2020", "color": "Castanha", "widthMm": 126, "heightMm": 66, "substrate": "polymer", "circulationFrom": "2020-09-17", "inCirculation": true, "legalBasis": "lei-7-20"},
+    {"id": "note-1000-2020", "kind": "banknote", "faceValue": "1000", "currency": "AOA", "series": "2020", "color": "Rosa", "widthMm": 132, "heightMm": 70, "substrate": "polymer", "circulationFrom": "2020-10-01", "inCirculation": true, "legalBasis": "lei-7-20"},
+    {"id": "note-2000-2020", "kind": "banknote", "faceValue": "2000", "currency": "AOA", "series": "2020", "color": "Verde", "widthMm": 138, "heightMm": 73, "substrate": "polymer", "circulationFrom": "2020-11-11", "inCirculation": true, "legalBasis": "lei-7-20"},
+    {"id": "note-5000-2020", "kind": "banknote", "faceValue": "5000", "currency": "AOA", "series": "2020", "color": "Lilás", "widthMm": 144, "heightMm": 73, "substrate": "cotton-paper", "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-7-20"},
+    {"id": "coin-0-50-2012", "kind": "coin", "faceValue": "0.50", "currency": "AOA", "series": "2012", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-20-12"},
+    {"id": "coin-1-2012", "kind": "coin", "faceValue": "1", "currency": "AOA", "series": "2012", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-20-12"},
+    {"id": "coin-5-2012", "kind": "coin", "faceValue": "5", "currency": "AOA", "series": "2012", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-20-12"},
+    {"id": "coin-10-2012", "kind": "coin", "faceValue": "10", "currency": "AOA", "series": "2012", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-20-12"},
+    {"id": "coin-20-2014", "kind": "coin", "faceValue": "20", "currency": "AOA", "series": "2014", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-4-14"},
+    {"id": "coin-50-2012", "kind": "coin", "faceValue": "50", "currency": "AOA", "series": "2012", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-17-15"},
+    {"id": "coin-100-2012", "kind": "coin", "faceValue": "100", "currency": "AOA", "series": "2012", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": true, "legalBasis": "lei-17-15"},
+    {"id": "coin-200-2022", "kind": "coin", "faceValue": "200", "currency": "AOA", "series": "2022", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": "2022-04-04", "inCirculation": true, "legalBasis": "lei-1-22"},
+    {"id": "coin-50-2026-bna-50-years", "kind": "coin", "faceValue": "50", "currency": "AOA", "series": "2026", "color": null, "widthMm": null, "heightMm": null, "substrate": null, "circulationFrom": null, "inCirculation": false, "legalBasis": "lei-11-26"}
+  ]
+}

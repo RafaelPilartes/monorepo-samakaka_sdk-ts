@@ -1,0 +1,11 @@
+{
+  "dataset": "vat-regimes",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["lei-14-23"],
+  "count": 3,
+  "items": [
+    {"id": "exclusion", "name": "Regime de exclusão", "turnoverFrom": null, "turnoverBelow": "25000000", "legalBasis": "lei-14-23"},
+    {"id": "simplified", "name": "Regime simplificado", "turnoverFrom": "25000000", "turnoverBelow": "350000000", "legalBasis": "lei-14-23"},
+    {"id": "general", "name": "Regime geral", "turnoverFrom": "350000000", "turnoverBelow": null, "legalBasis": "lei-14-23"}
+  ]
+}

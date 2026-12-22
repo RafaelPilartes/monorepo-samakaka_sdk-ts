@@ -1,0 +1,22 @@
+{
+  "dataset": "irt-group-a-test-vectors",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["lei-14-25"],
+  "count": 14,
+  "items": [
+    {"taxableIncome": "0", "expectedTax": "0.00"},
+    {"taxableIncome": "100000", "expectedTax": "0.00"},
+    {"taxableIncome": "150000", "expectedTax": "0.00"},
+    {"taxableIncome": "150000.01", "expectedTax": "12500.00"},
+    {"taxableIncome": "150001", "expectedTax": "12500.16"},
+    {"taxableIncome": "200000", "expectedTax": "20500.00"},
+    {"taxableIncome": "200001", "expectedTax": "31250.18"},
+    {"taxableIncome": "250000", "expectedTax": "40250.00"},
+    {"taxableIncome": "500000", "expectedTax": "87250.00"},
+    {"taxableIncome": "1000000", "expectedTax": "187250.00"},
+    {"taxableIncome": "2500000", "expectedTax": "517250.00"},
+    {"taxableIncome": "5000000", "expectedTax": "1117250.00"},
+    {"taxableIncome": "10000000", "expectedTax": "2342250.00"},
+    {"taxableIncome": "12000000", "expectedTax": "2842250.00"}
+  ]
+}

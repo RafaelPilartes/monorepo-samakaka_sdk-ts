@@ -1,0 +1,13 @@
+{
+  "dataset": "phone-prefixes",
+  "updatedOn": "2026-12-22",
+  "sourceIds": ["dp-181-19"],
+  "count": 5,
+  "items": [
+    {"prefix": "91", "operator": "Movicel", "service": "mobile", "legalBasis": "dp-181-19", "status": "confirmed"},
+    {"prefix": "92", "operator": "Unitel", "service": "mobile", "legalBasis": "dp-181-19", "status": "confirmed"},
+    {"prefix": "93", "operator": "Unitel", "service": "mobile", "legalBasis": "dp-181-19", "status": "confirmed"},
+    {"prefix": "94", "operator": "Unitel", "service": "mobile", "legalBasis": "dp-181-19", "status": "confirmed"},
+    {"prefix": "99", "operator": "Movicel", "service": "mobile", "legalBasis": "dp-181-19", "status": "confirmed"}
+  ]
+}
