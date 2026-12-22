@@ -14,3 +14,4 @@ Date: 2026-12-22
 - **A stale source does not fail.** Live data keeps the last known values, with `isStale: true` in `meta`.
 - **Exchange rates, indicators, securities and corrections are drafts.** Their shape was designed without reading the real sources, and has to be confirmed when the jobs that read them exist.
 - **Correction reports have no contact field**, so no personal data is collected.
+- **The SDK client covers the stable operations only and is not exported yet.** It would point at an API that does not exist. It makes no automatic retries: `retryAfterSeconds` lets the caller decide.

@@ -1,0 +1,54 @@
+import type {
+  Bank,
+  BanknoteOrCoin,
+  Commune,
+  DayOff,
+  DocumentFormat,
+  IncomeTaxTable,
+  Language,
+  Municipality,
+  PhonePrefix,
+  Province,
+  Source,
+  VatRate,
+  VatRegime,
+} from '@samakaka-sdk/data';
+
+import type {
+  BanknotesAndCoinsOptions,
+  HolidayOccurrence,
+  HolidayOptions,
+  TerritoryChain,
+  TerritorySearchOptions,
+  TerritorySearchResult,
+} from '../../types';
+import type { ApiResponse } from './api-response';
+
+type Reply<Data> = Promise<ApiResponse<Data>>;
+
+/** One method per stable operation of the API contract. All of them reject with an `ApiError`. */
+export interface SamakakaClient {
+  listProvinces(): Reply<Province[]>;
+  getProvince(code: string): Reply<Province>;
+  listMunicipalities(filter?: { provinceCode?: string }): Reply<Municipality[]>;
+  getMunicipality(code: string): Reply<Municipality>;
+  listCommunes(filter?: { municipalityCode?: string }): Reply<Commune[]>;
+  getCommune(code: string): Reply<Commune>;
+  searchTerritory(query: string, options?: TerritorySearchOptions): Reply<TerritorySearchResult[]>;
+  getTerritoryChain(code: string): Reply<TerritoryChain>;
+  listHolidays(year: number, options?: HolidayOptions): Reply<HolidayOccurrence[]>;
+  listDaysOff(): Reply<DayOff[]>;
+  /** `onDate` is YYYY-MM-DD; today in Angola by default. */
+  listIrtTables(filter?: { onDate?: string }): Reply<IncomeTaxTable[]>;
+  /** `onDate` is YYYY-MM-DD; today in Angola by default. */
+  listVatRates(filter?: { onDate?: string }): Reply<VatRate[]>;
+  listVatRegimes(): Reply<VatRegime[]>;
+  listBanks(filter?: { ibanBankCode?: string }): Reply<Bank[]>;
+  getBank(code: string): Reply<Bank>;
+  listLanguages(): Reply<Language[]>;
+  listBanknotesAndCoins(filter?: BanknotesAndCoinsOptions): Reply<BanknoteOrCoin[]>;
+  listPhonePrefixes(): Reply<PhonePrefix[]>;
+  listDocumentFormats(): Reply<DocumentFormat[]>;
+  listSources(): Reply<Source[]>;
+  getSource(id: string): Reply<Source>;
+}

@@ -27,6 +27,7 @@ export interface Operation {
   operationId: string;
   tags: string[];
   'x-stability'?: string;
+  parameters?: { $ref?: string; name?: string }[];
   requestBody?: { content: Record<string, MediaType> };
   responses: Record<string, Response>;
 }
