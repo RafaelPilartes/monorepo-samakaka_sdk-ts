@@ -1,6 +1,6 @@
 import { expect, it } from 'vitest';
 
-import { expectedHolidaysByYear, holidayRules } from '../src';
+import { daysOff, expectedHolidaysByYear, holidayRules, provinces } from '../src';
 import { holidayCalendar } from './support/holiday-calendar';
 
 const FIRST_YEAR = 2019;
@@ -20,4 +20,9 @@ it('lists a whole-day bridge before the afternoon suspension it prevails over', 
     ({ date }) => date === '2029-12-24',
   );
   expect(christmasEve.map(({ id }) => id)).toEqual(['christmas-bridge', 'christmas-eve-afternoon']);
+});
+
+it('days off are national or belong to a known province', () => {
+  const scopes: string[] = ['national', ...provinces.items.map(({ code }) => code)];
+  expect(daysOff.items.filter(({ scope }) => !scopes.includes(scope))).toEqual([]);
 });
