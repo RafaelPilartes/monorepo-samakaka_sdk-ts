@@ -9,32 +9,36 @@ interface SearchableUnit extends Omit<TerritorySearchResult, 'matchedName'> {
 }
 
 /** Ordered from the largest unit to the smallest, which also breaks ties in the ranking. */
-const searchableUnits: SearchableUnit[] = [
-  ...provinces.items.map(({ code, name, slug }) => ({
-    kind: 'province' as const,
-    code,
-    name,
-    slug,
-    parentCode: null,
-    names: [name],
-  })),
-  ...municipalities.items.map(({ code, name, slug, provinceCode, aliases = [] }) => ({
-    kind: 'municipality' as const,
-    code,
-    name,
-    slug,
-    parentCode: provinceCode,
-    names: [name, ...aliases],
-  })),
-  ...communes.items.map(({ code, name, slug, municipalityCode, aliases = [] }) => ({
-    kind: 'commune' as const,
-    code,
-    name,
-    slug,
-    parentCode: municipalityCode,
-    names: [name, ...aliases],
-  })),
-];
+function listSearchableUnits(): SearchableUnit[] {
+  return [
+    ...provinces.items.map(({ code, name, slug }) => ({
+      kind: 'province' as const,
+      code,
+      name,
+      slug,
+      parentCode: null,
+      names: [name],
+    })),
+    ...municipalities.items.map(({ code, name, slug, provinceCode, aliases = [] }) => ({
+      kind: 'municipality' as const,
+      code,
+      name,
+      slug,
+      parentCode: provinceCode,
+      names: [name, ...aliases],
+    })),
+    ...communes.items.map(({ code, name, slug, municipalityCode, aliases = [] }) => ({
+      kind: 'commune' as const,
+      code,
+      name,
+      slug,
+      parentCode: municipalityCode,
+      names: [name, ...aliases],
+    })),
+  ];
+}
+
+let searchableUnits: SearchableUnit[] | undefined;
 
 /** Drops accents, case and punctuation: `Cuanza-Norte` becomes `cuanza norte`. */
 function normalizeName(name: string): string {
@@ -74,6 +78,8 @@ export function searchTerritory(
   if (normalizedQuery === '') return [];
 
   const isIncluded = (kind: TerritoryKind) => kinds === undefined || kinds.includes(kind);
+  // Built on the first search, so that apps that never search do not carry the territory.
+  searchableUnits ??= listSearchableUnits();
   return searchableUnits
     .filter(({ kind }) => isIncluded(kind))
     .flatMap((unit) => findBestMatch(unit, normalizedQuery))

@@ -5,7 +5,7 @@ import type { DateInput, IrtResult } from '../types';
 import { getIrtTable } from './get-irt-table';
 
 const RATE_SCALE = 4;
-const RATE_UNIT = 10n ** BigInt(RATE_SCALE);
+const RATE_UNIT = 10_000n;
 
 function toCents(amount: DecimalString): bigint {
   return parseKnownDecimal(amount, MONEY_SCALE);
