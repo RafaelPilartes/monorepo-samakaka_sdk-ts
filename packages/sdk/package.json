@@ -1,10 +1,28 @@
 {
   "name": "samakaka",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "license": "MIT",
+  "author": "Rafael Pilartes",
   "type": "module",
-  "description": "Open Angola data and offline validators",
+  "description": "Open data about Angola and offline validators",
+  "keywords": [
+    "angola",
+    "iban",
+    "nif",
+    "irt",
+    "holidays",
+    "provinces",
+    "validators"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts.git",
+    "directory": "packages/sdk"
+  },
+  "engines": {
+    "node": ">=22"
+  },
   "sideEffects": false,
   "exports": {
     ".": {
@@ -26,7 +44,8 @@
     "lint": "eslint .",
     "typecheck": "tsc",
     "test": "vitest run",
-    "clean": "rm -rf dist"
+    "clean": "rm -rf dist",
+    "prepack": "pnpm --filter samakaka... build"
   },
   "devDependencies": {
     "@samakaka-sdk/config": "workspace:*",
