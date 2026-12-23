@@ -105,7 +105,7 @@ getBankByIbanCode('0040')?.name; // 'Banco Angolano de Investimentos, S.A.'
 - `formatStatus` is `confirmed` when the format comes from an official text and `observed` when it is only known from use.
 - Holidays cover 2019 to ten years from now.
 - Days with only the afternoon off, such as 24 and 31 December, count as business days.
-- The data comes inside the package. When a law changes, you get the new values by updating to a new version.
+- The data comes inside the package. When a law changes a value, it comes out as a new minor version (0.1.0 to 0.2.0), never as a patch, so nothing you calculate changes without you choosing it.
 
 ## Sources
 

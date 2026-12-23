@@ -1,6 +1,6 @@
 # Changelog
 
-All notable changes to the `samakaka` package. Versions follow [Semantic Versioning](https://semver.org).
+All notable changes to the `samakaka` package. Versions follow [Semantic Versioning](https://semver.org). New values from a new law come out as a minor version.
 
 ## 0.1.0 (unreleased)
 
