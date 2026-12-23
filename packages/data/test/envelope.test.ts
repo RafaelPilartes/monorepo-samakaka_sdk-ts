@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { expectedHolidaysByYear, sources } from '../src';
+import { SOURCE_KINDS, expectedHolidaysByYear, sources } from '../src';
 import { datasetFiles } from './support/dataset-files';
 
 const knownSourceIds = new Set(sources.items.map(({ id }) => id));
@@ -36,6 +36,24 @@ describe('dataset files', () => {
 describe('sources', () => {
   it('has unique ids', () => {
     expect(knownSourceIds.size).toBe(sources.items.length);
+  });
+
+  it('has a known kind in every source', () => {
+    const withoutKind = sources.items.filter(({ kind }) => !SOURCE_KINDS.includes(kind));
+    expect(withoutKind.map(({ id }) => id)).toEqual([]);
+  });
+
+  it.each([
+    ['Constituição', 'constitution'],
+    ['Lei', 'law'],
+    ['Decreto Presidencial', 'presidential-decree'],
+    ['Resolução', 'resolution'],
+    ['Rectificação', 'rectification'],
+    ['Aviso', 'notice'],
+  ])('calls a document a %s only when it is one', (name, kind) => {
+    const named = sources.items.filter(({ title }) => title.startsWith(`${name} `));
+    expect(named).not.toEqual([]);
+    expect(sources.items.filter((source) => source.kind === kind)).toEqual(named);
   });
 
   it('is fully used by the datasets', () => {

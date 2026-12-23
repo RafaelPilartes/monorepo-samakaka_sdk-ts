@@ -2409,10 +2409,12 @@ components:
         kind:
           type: string
           enum:
+            - constitution
             - law
-            - rectification
             - presidential-decree
-            - bna-notice
+            - resolution
+            - rectification
+            - notice
             - official-page
             - standard
         issuer:

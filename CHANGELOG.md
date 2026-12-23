@@ -2,6 +2,12 @@
 
 All notable changes to the `samakaka` package. Versions follow [Semantic Versioning](https://semver.org). New values from a new law come out as a minor version.
 
+## 0.2.0 (unreleased)
+
+### Changed
+
+- Sources: the kind of a source now says what it is. The Constitution is a `constitution` and Resolution 3/87 is a `resolution`, and both used to be a `law`. `bna-notice` is now `notice`.
+
 ## 0.1.0 (unreleased)
 
 ### Added

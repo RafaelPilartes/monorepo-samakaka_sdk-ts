@@ -10,3 +10,4 @@ Date: 2026-12-22
 - **Money and rates stay decimal strings.** Calculations use integers (`BigInt`), so no decimal library is needed.
 - **A date can hold two entries.** On 2029-12-24 and 2029-12-31 the expected calendar lists both the bridge and the afternoon suspension. The whole-day entry comes first and is the one that prevails.
 - **`days-off.json` holds days off granted by decree** and stays empty until one is added. Its `scope` is `national` or a province code.
+- **A source has the kind of document it is**, and a test compares it with its title. `standard` is for what no Angolan authority issues, such as the ICAO document on passports.

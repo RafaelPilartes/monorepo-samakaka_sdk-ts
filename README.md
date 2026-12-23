@@ -2,7 +2,7 @@
 
 Open data about Angola and offline validators, for TypeScript and JavaScript: territory, holidays, taxes, banks, documents and phone numbers.
 
-The npm package is `samakaka`. Version 0.1.0 is not published yet.
+The npm package is `samakaka`. Version 0.2.0 is not published yet.
 
 ## Installation
 

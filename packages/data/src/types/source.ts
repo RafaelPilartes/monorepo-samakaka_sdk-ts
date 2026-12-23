@@ -1,8 +1,10 @@
 export const SOURCE_KINDS = [
+  'constitution',
   'law',
-  'rectification',
   'presidential-decree',
-  'bna-notice',
+  'resolution',
+  'rectification',
+  'notice',
   'official-page',
   'standard',
 ] as const;
