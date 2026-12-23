@@ -85,7 +85,9 @@ paths:
         - name: code
           in: path
           required: true
+          example: AOCDA01
           schema:
+            title: Province code
             $ref: '#/components/schemas/ProvinceCode'
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -138,7 +140,9 @@ paths:
         - name: provinceCode
           in: query
           required: false
+          example: AOCDA01
           schema:
+            title: Province code
             $ref: '#/components/schemas/ProvinceCode'
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -191,7 +195,9 @@ paths:
         - name: code
           in: path
           required: true
+          example: AOCDA0102
           schema:
+            title: Municipality code
             $ref: '#/components/schemas/MunicipalityCode'
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -244,7 +250,9 @@ paths:
         - name: municipalityCode
           in: query
           required: false
+          example: AOCDA0102
           schema:
+            title: Municipality code
             $ref: '#/components/schemas/MunicipalityCode'
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -297,7 +305,9 @@ paths:
         - name: code
           in: path
           required: true
+          example: AOCDA010201
           schema:
+            title: Commune code
             $ref: '#/components/schemas/CommuneCode'
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -350,7 +360,9 @@ paths:
         - name: query
           in: query
           required: true
+          example: uige
           schema:
+            title: Name to look for
             type: string
             minLength: 1
             maxLength: 100
@@ -358,7 +370,11 @@ paths:
           in: query
           required: false
           description: Separated by commas. All kinds by default.
+          example:
+            - province
+            - commune
           schema:
+            title: Kinds of unit
             type: array
             items:
               $ref: '#/components/schemas/TerritoryKind'
@@ -368,7 +384,9 @@ paths:
         - name: limit
           in: query
           required: false
+          example: 5
           schema:
+            title: Most results
             type: integer
             minimum: 1
             maximum: 50
@@ -424,7 +442,9 @@ paths:
         - name: code
           in: path
           required: true
+          example: AOCDA010201
           schema:
+            title: Unit code
             $ref: '#/components/schemas/TerritoryCode'
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -478,13 +498,19 @@ paths:
           in: path
           required: true
           description: From 2019 to ten years from now.
+          example: 2027
           schema:
+            title: Year
             type: integer
         - name: include
           in: query
           required: false
           description: Separated by commas. `holiday,bridge,work-suspension` by default.
+          example:
+            - holiday
+            - bridge
           schema:
+            title: Kinds of day
             type: array
             items:
               $ref: '#/components/schemas/HolidayType'
@@ -739,7 +765,9 @@ paths:
           in: query
           required: false
           description: Only the bank with this code in its IBAN.
+          example: '0040'
           schema:
+            title: Bank code in the IBAN
             type: string
             pattern: ^\d{4}$
         - $ref: '#/components/parameters/IfNoneMatch'
@@ -793,7 +821,9 @@ paths:
         - name: code
           in: path
           required: true
+          example: BAI
           schema:
+            title: Bank code
             type: string
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -895,7 +925,9 @@ paths:
           in: query
           required: false
           description: Everything by default.
+          example: true
           schema:
+            title: In circulation
             type: boolean
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -1092,7 +1124,9 @@ paths:
         - name: id
           in: path
           required: true
+          example: lei-14-25
           schema:
+            title: Source id
             type: string
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -1147,12 +1181,16 @@ paths:
           in: query
           required: false
           description: '`BNA`, or the code of a bank.'
+          example: BNA
           schema:
+            title: Institution
             type: string
         - name: currency
           in: query
           required: false
+          example: USD
           schema:
+            title: Currency
             type: string
             pattern: ^[A-Z]{3}$
         - $ref: '#/components/parameters/IfNoneMatch'
@@ -1208,12 +1246,16 @@ paths:
           in: query
           required: true
           description: '`BNA`, or the code of a bank.'
+          example: BNA
           schema:
+            title: Institution
             type: string
         - name: currency
           in: query
           required: true
+          example: USD
           schema:
+            title: Currency
             type: string
             pattern: ^[A-Z]{3}$
         - $ref: '#/components/parameters/From'
@@ -1320,6 +1362,7 @@ paths:
           in: path
           required: true
           schema:
+            title: Indicator id
             type: string
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -1425,6 +1468,7 @@ paths:
           in: path
           required: true
           schema:
+            title: Security symbol
             type: string
         - $ref: '#/components/parameters/From'
         - $ref: '#/components/parameters/To'
@@ -1537,21 +1581,27 @@ components:
       in: query
       required: false
       description: What was in force on that day. Today by default.
+      example: '2027-01-31'
       schema:
+        title: Day
         $ref: '#/components/schemas/Date'
     From:
       name: from
       in: query
       required: true
       description: First day, inclusive.
+      example: '2027-01-01'
       schema:
+        title: First day
         $ref: '#/components/schemas/Date'
     To:
       name: to
       in: query
       required: true
       description: Last day, inclusive. At most 366 days after `from`.
+      example: '2027-01-31'
       schema:
+        title: Last day
         $ref: '#/components/schemas/Date'
   headers:
     ETag:

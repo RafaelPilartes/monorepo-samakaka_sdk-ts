@@ -48,6 +48,38 @@ describe('operations', () => {
   });
 });
 
+describe('parameters', () => {
+  const inOperations = operations.flatMap(({ path, method, parameters = [], ...operation }) =>
+    parameters.map((parameter, position) => ({
+      ...parameter,
+      owner: operation.operationId,
+      isDraft: operation['x-stability'] === 'draft',
+      pointer: ['paths', path, method, 'parameters', String(position)].map(escapePointer).join('/'),
+    })),
+  );
+  const shared = Object.entries(contract.components.parameters).map(([owner, parameter]) => ({
+    ...parameter,
+    owner,
+    isDraft: false,
+    pointer: `components/parameters/${owner}`,
+  }));
+  const parameters = [...inOperations, ...shared].filter(
+    ({ name }) => name !== undefined && name !== 'If-None-Match',
+  );
+
+  it.each(parameters)('$owner: $name has a name for people', ({ schema }) => {
+    expect(schema?.title).toMatch(/^[A-Z]/);
+  });
+
+  it.each(parameters.filter(({ isDraft }) => !isDraft))(
+    '$owner: $name has an example that it accepts',
+    ({ example, pointer }) => {
+      expect(example).toBeDefined();
+      expect(schemaErrors(`#/${pointer}/schema`, example)).toEqual([]);
+    },
+  );
+});
+
 describe('corrections', () => {
   const report = { path: '/v1/banks', suggestion: 'x', evidenceUrl: 'https://www.bna.ao/' };
 

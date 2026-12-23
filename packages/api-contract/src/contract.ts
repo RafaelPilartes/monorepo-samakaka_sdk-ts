@@ -23,11 +23,18 @@ export interface Response {
   content?: Record<string, MediaType>;
 }
 
+export interface Parameter {
+  $ref?: string;
+  name?: string;
+  example?: unknown;
+  schema?: Schema & { title?: string };
+}
+
 export interface Operation {
   operationId: string;
   tags: string[];
   'x-stability'?: string;
-  parameters?: { $ref?: string; name?: string }[];
+  parameters?: Parameter[];
   requestBody?: { content: Record<string, MediaType> };
   responses: Record<string, Response>;
 }
@@ -35,7 +42,11 @@ export interface Operation {
 interface Contract {
   tags: { name: string }[];
   paths: Record<string, Record<string, Operation>>;
-  components: { responses: Record<string, Response>; schemas: Record<string, Schema> };
+  components: {
+    parameters: Record<string, Parameter>;
+    responses: Record<string, Response>;
+    schemas: Record<string, Schema>;
+  };
 }
 
 export const contract = parse(
