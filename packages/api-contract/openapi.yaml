@@ -1241,7 +1241,7 @@ paths:
       tags:
         - Exchange rates
       summary: Rates of one institution over time
-      description: One rate of each type per day, oldest first, since the day the readings started. Days without a new rate are left out.
+      description: One rate of each type per day, oldest first. The BNA has rates since 2000, and the banks since the day the readings started. Days without a new rate, or with one that cannot be right, are left out.
       parameters:
         - name: institution
           in: query
