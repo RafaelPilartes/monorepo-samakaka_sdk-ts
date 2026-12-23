@@ -1175,7 +1175,7 @@ paths:
       tags:
         - Exchange rates
       summary: Latest rates of the BNA and the banks
-      description: The last day that each institution published. A rate with `isStale` may no longer be the current one.
+      description: The last day that each institution published. A rate with `isStale` may no longer be the current one. When a new rate is more than twice the last one, or less than half of it, the last one stays until the new one is confirmed.
       parameters:
         - name: institution
           in: query
@@ -2550,7 +2550,7 @@ components:
           description: Last time the source showed this rate.
         isStale:
           type: boolean
-          description: The institution could not be read when it should have been, so there may be a newer rate.
+          description: 'There may be a newer rate: the institution could not be read when it should have been, or its newest rate jumped too much and is still to be confirmed.'
       examples:
         - institution: BFA
           currency: USD
