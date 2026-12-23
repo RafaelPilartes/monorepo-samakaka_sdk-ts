@@ -103,6 +103,22 @@ const calls: Record<
   listDocumentFormats: [(client) => client.listDocumentFormats(), '/v1/document-formats', ''],
   listSources: [(client) => client.listSources(), '/v1/sources', ''],
   getSource: [(client) => client.getSource('lei-14-25'), '/v1/sources/{id}', ''],
+  listLatestExchangeRates: [
+    (client) => client.listLatestExchangeRates({ institution: 'BNA', currency: 'USD' }),
+    '/v1/exchange-rates/latest',
+    'institution=BNA&currency=USD',
+  ],
+  listExchangeRates: [
+    (client) =>
+      client.listExchangeRates({
+        institution: 'BNA',
+        currency: 'USD',
+        from: '2026-12-01',
+        to: '2026-12-22',
+      }),
+    '/v1/exchange-rates',
+    'institution=BNA&currency=USD&from=2026-12-01&to=2026-12-22',
+  ],
   createCorrection: [(client) => client.createCorrection(correction), '/v1/corrections', ''],
 };
 
@@ -126,8 +142,9 @@ describe('requests', () => {
     expect(url.pathname).toMatch(new RegExp(`^${path.replace(/\{\w+\}/, '[^/]+')}$`));
     expect(url.search).toBe(query && `?${query}`);
 
-    const documented = (contract.paths[path]?.get?.parameters ?? []).map(({ $ref, name }) =>
-      $ref === '#/components/parameters/OnDate' ? 'onDate' : name,
+    const documented = (contract.paths[path]?.get?.parameters ?? []).map(
+      ({ $ref, name }) =>
+        name ?? contract.components.parameters[$ref?.split('/').at(-1) ?? '']?.name,
     );
     expect([...url.searchParams.keys()].filter((name) => !documented.includes(name))).toEqual([]);
   });

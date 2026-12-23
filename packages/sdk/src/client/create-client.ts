@@ -26,6 +26,8 @@ export function createClient(options: ClientOptions): SamakakaClient {
     listDocumentFormats: () => get(['document-formats']),
     listSources: () => get(['sources']),
     getSource: (id) => get(['sources', id]),
+    listLatestExchangeRates: (filter) => get(['exchange-rates', 'latest'], filter),
+    listExchangeRates: (filter) => get(['exchange-rates'], { ...filter }),
     createCorrection: (correction) => post(['corrections'], correction),
   };
 }

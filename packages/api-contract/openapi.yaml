@@ -1175,19 +1175,20 @@ paths:
       tags:
         - Exchange rates
       summary: Latest rates of the BNA and the banks
-      x-stability: draft
+      description: The last day that each institution published. A rate with `isStale` may no longer be the current one.
       parameters:
         - name: institution
           in: query
           required: false
-          description: '`BNA`, or the code of a bank.'
+          description: The BNA, or a bank whose rates are read.
           example: BNA
           schema:
             title: Institution
-            type: string
+            $ref: '#/components/schemas/ExchangeInstitution'
         - name: currency
           in: query
           required: false
+          description: ISO 4217 code of the foreign currency.
           example: USD
           schema:
             title: Currency
@@ -1221,7 +1222,7 @@ paths:
                     items:
                       $ref: '#/components/schemas/ExchangeRate'
                   meta:
-                    $ref: '#/components/schemas/LiveMeta'
+                    $ref: '#/components/schemas/ExchangeRatesMeta'
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
@@ -1240,19 +1241,20 @@ paths:
       tags:
         - Exchange rates
       summary: Rates of one institution over time
-      x-stability: draft
+      description: One rate of each type per day, oldest first, since the day the readings started. Days without a new rate are left out.
       parameters:
         - name: institution
           in: query
           required: true
-          description: '`BNA`, or the code of a bank.'
+          description: The BNA, or a bank whose rates are read.
           example: BNA
           schema:
             title: Institution
-            type: string
+            $ref: '#/components/schemas/ExchangeInstitution'
         - name: currency
           in: query
           required: true
+          description: ISO 4217 code of the foreign currency.
           example: USD
           schema:
             title: Currency
@@ -1288,7 +1290,7 @@ paths:
                     items:
                       $ref: '#/components/schemas/ExchangeRate'
                   meta:
-                    $ref: '#/components/schemas/LiveMeta'
+                    $ref: '#/components/schemas/ExchangeRatesMeta'
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
@@ -2497,34 +2499,83 @@ components:
           url: https://lex.ao/docs/assembleia-nacional/2024/lei-n-o-14-24-de-05-de-setembro/
           accessedOn: 2026-12-22
           notes: Províncias, municípios, comunas e sedes
+    ExchangeInstitution:
+      type: string
+      enum:
+        - BNA
+        - BFA
+        - BAI
     ExchangeRate:
       type: object
       required:
         - institution
         - currency
+        - type
         - date
         - buy
         - sell
+        - sourceUrl
+        - readAt
+        - isStale
       properties:
         institution:
-          type: string
-          description: '`BNA`, or the code of a bank.'
+          $ref: '#/components/schemas/ExchangeInstitution'
         currency:
           type: string
           description: ISO 4217 code of the foreign currency.
           pattern: ^[A-Z]{3}$
+        type:
+          type: string
+          description: '`reference` is the rate of the BNA. Banks have one for transfers and another for banknotes (`cash`).'
+          enum:
+            - reference
+            - transfer
+            - cash
         date:
+          description: Day of the rate, as the institution says it. The BAI does not say one, so it is the day of the reading.
           $ref: '#/components/schemas/Date'
         buy:
-          oneOf:
-            - $ref: '#/components/schemas/Decimal'
-            - type: 'null'
           description: Kwanzas the institution pays for one unit.
+          $ref: '#/components/schemas/Decimal'
         sell:
-          oneOf:
-            - $ref: '#/components/schemas/Decimal'
-            - type: 'null'
           description: Kwanzas the institution charges for one unit.
+          $ref: '#/components/schemas/Decimal'
+        sourceUrl:
+          type: string
+          format: uri
+          description: Where the rate was read.
+        readAt:
+          type: string
+          format: date-time
+          description: Last time the source showed this rate.
+        isStale:
+          type: boolean
+          description: The institution could not be read when it should have been, so there may be a newer rate.
+      examples:
+        - institution: BFA
+          currency: USD
+          type: transfer
+          date: 2026-12-22
+          buy: '955.363'
+          sell: '1003.113'
+          sourceUrl: https://www.bfa.ao/pt/particulares/pesquisa-de-cambios/
+          readAt: 2026-12-23T07:46:02.000Z
+          isStale: false
+    ExchangeRatesMeta:
+      type: object
+      required:
+        - updatedAt
+        - isStale
+      properties:
+        updatedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Latest reading among these rates; `null` without rates.
+        isStale:
+          type: boolean
+          description: At least one of these rates is stale.
     Indicator:
       type: object
       required:

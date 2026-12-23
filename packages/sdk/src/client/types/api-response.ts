@@ -9,6 +9,6 @@ export interface ApiReceipt<Data> {
   data: Data;
 }
 
-export interface ApiResponse<Data> extends ApiReceipt<Data> {
-  meta: DatasetMeta;
+export interface ApiResponse<Data, Meta = DatasetMeta> extends ApiReceipt<Data> {
+  meta: Meta;
 }

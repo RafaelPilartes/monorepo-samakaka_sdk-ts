@@ -1,6 +1,6 @@
 import { ApiError } from './api-error';
 import { readResponse } from './read-response';
-import type { ApiReceipt, ApiResponse, ClientOptions } from './types';
+import type { ApiReceipt, ApiResponse, ClientOptions, DatasetMeta } from './types';
 
 const DEFAULT_TIMEOUT_MS = 10_000;
 
@@ -11,7 +11,10 @@ type Segments = readonly (string | number)[];
 
 /** Trusts the API to answer with the types of its contract. */
 export interface RequestSender {
-  get: <Data>(segments: Segments, query?: object) => Promise<ApiResponse<Data>>;
+  get: <Data, Meta = DatasetMeta>(
+    segments: Segments,
+    query?: object,
+  ) => Promise<ApiResponse<Data, Meta>>;
   post: <Data>(segments: Segments, body: object) => Promise<ApiReceipt<Data>>;
 }
 
@@ -65,8 +68,8 @@ export function createRequest({
   }
 
   return {
-    get: async <Data>(segments: Segments, query: object = {}) =>
-      (await send(segments, query)) as ApiResponse<Data>,
+    get: async <Data, Meta = DatasetMeta>(segments: Segments, query: object = {}) =>
+      (await send(segments, query)) as ApiResponse<Data, Meta>,
     post: async <Data>(segments: Segments, body: object) =>
       (await send(segments, {}, body)) as ApiReceipt<Data>,
   };

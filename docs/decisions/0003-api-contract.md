@@ -12,6 +12,11 @@ Date: 2026-12-22
 - **No pages.** The longest list has a few hundred items, and series over time are limited by dates.
 - **The contract does not say how many requests are allowed.** The headers do, so the numbers can change without a new version.
 - **A stale source does not fail.** Live data keeps the last known values, with `isStale: true` in `meta`.
-- **Exchange rates, indicators and securities are drafts.** Their shape was designed without reading the real sources, and has to be confirmed when the jobs that read them exist.
+- **Exchange rates left the draft on 2026-12-23**, after the BNA, the BFA and the BAI were read. The real answers changed the first design:
+  - Banks publish two rates, for transfers and for banknotes, so each rate has a `type`.
+  - One institution can fail while the others work, so the address, the time of the reading and `isStale` are in each rate and not only in `meta`.
+  - The BAI does not say the day of its rates. `date` is the day of the reading, and the contract says so.
+  - Institutions are a closed list, because each one needs a reader of its own. New ones can be added within `/v1`.
+- **Indicators and securities are drafts.** Their shape was designed without reading the real sources, and has to be confirmed when the jobs that read them exist.
 - **Correction reports have no contact field**, so no personal data is collected. Unknown fields are refused, or somebody could send one by mistake. The evidence is a web address, because reviewers open it.
 - **The SDK client covers the stable operations only and is not exported yet.** It would point at an API that does not exist. It makes no automatic retries: `retryAfterSeconds` lets the caller decide.

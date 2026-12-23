@@ -22,10 +22,16 @@ import type {
   TerritorySearchOptions,
   TerritorySearchResult,
 } from '../../types';
-import type { ApiReceipt, ApiResponse } from './api-response';
+import type { ApiReceipt, ApiResponse, DatasetMeta } from './api-response';
 import type { CorrectionReceipt, CorrectionRequest } from './correction';
+import type {
+  ExchangeInstitution,
+  ExchangeRate,
+  ExchangeRatesFilter,
+  ExchangeRatesMeta,
+} from './exchange-rate';
 
-type Reply<Data> = Promise<ApiResponse<Data>>;
+type Reply<Data, Meta = DatasetMeta> = Promise<ApiResponse<Data, Meta>>;
 
 /** One method per stable operation of the API contract. All of them reject with an `ApiError`. */
 export interface SamakakaClient {
@@ -52,6 +58,11 @@ export interface SamakakaClient {
   listDocumentFormats(): Reply<DocumentFormat[]>;
   listSources(): Reply<Source[]>;
   getSource(id: string): Reply<Source>;
+  listLatestExchangeRates(filter?: {
+    institution?: ExchangeInstitution;
+    currency?: string;
+  }): Reply<ExchangeRate[], ExchangeRatesMeta>;
+  listExchangeRates(filter: ExchangeRatesFilter): Reply<ExchangeRate[], ExchangeRatesMeta>;
   /** Sends an error in the data to be reviewed. Do not write personal data in it. */
   createCorrection(correction: CorrectionRequest): Promise<ApiReceipt<CorrectionReceipt>>;
 }
