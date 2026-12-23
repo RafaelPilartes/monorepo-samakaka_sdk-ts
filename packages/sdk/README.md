@@ -124,7 +124,7 @@ The full list, in Portuguese, is in [sources.md](https://github.com/RafaelPilart
 
 ## Corrections
 
-If something is wrong or missing, open an issue or a pull request in the [repository](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts) with a link to the law or official page that shows it.
+If something is wrong or missing, [fill in the form](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/issues/new?template=wrong-data.yml) with a link to the law or official page that shows it. To correct it yourself, follow the [contribution guide](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/blob/main/CONTRIBUTING.md).
 
 ## License
 

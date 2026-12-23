@@ -85,6 +85,10 @@ pnpm hooks
 
 Design decisions are in [docs/decisions](docs/decisions), and changes in the [changelog](CHANGELOG.md).
 
+## Contributing
+
+Found a wrong value? [CONTRIBUTING.md](CONTRIBUTING.md) says how to correct it, with its source. Security problems go through [SECURITY.md](SECURITY.md).
+
 ## License
 
 [MIT](LICENSE)

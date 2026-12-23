@@ -124,7 +124,7 @@ A lista completa está em [sources.md](https://github.com/RafaelPilartes/monorep
 
 ## Correções
 
-Se vires um dado errado ou em falta, abre uma issue ou um pull request no [repositório](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts), com o link da lei ou da página oficial que o mostra.
+Se vires um dado errado ou em falta, [preenche o formulário](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/issues/new?template=wrong-data.yml) com o link da lei ou da página oficial que o mostra. Para o corrigires tu, segue o [guia de contribuição](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/blob/main/CONTRIBUTING.md) (em inglês).
 
 ## Licença
 

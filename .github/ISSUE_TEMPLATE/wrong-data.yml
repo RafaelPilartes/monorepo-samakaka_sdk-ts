@@ -1,0 +1,60 @@
+name: Wrong or missing data
+description: A value that does not match the law or the official page. (Um dado errado ou em falta.)
+title: 'Data: '
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in Portuguese or English. Podes escrever em português.
+
+        Please do not include personal data, such as a real IBAN or identity card.
+  - type: dropdown
+    id: dataset
+    attributes:
+      label: Which data?
+      description: Que dados?
+      options:
+        - Provinces, municipalities or communes (território)
+        - Holidays and days off (feriados)
+        - Income tax, IRT
+        - VAT, IVA
+        - Banks (bancos)
+        - Documents and phone numbers (documentos e telefones)
+        - Banknotes and coins (notas e moedas)
+        - Languages (línguas)
+        - Sources (fontes)
+        - Other (outro)
+    validations:
+      required: true
+  - type: input
+    id: current
+    attributes:
+      label: What does it say now?
+      description: O que diz agora? If something is missing, write "missing" (em falta).
+      placeholder: 'getBank("BAI").name is ...'
+    validations:
+      required: true
+  - type: input
+    id: expected
+    attributes:
+      label: What should it say?
+      description: O que devia dizer?
+    validations:
+      required: true
+  - type: textarea
+    id: source
+    attributes:
+      label: Where is that confirmed?
+      description: >-
+        Onde se confirma? A link to the law or to a page of the authority, or the number and date of the
+        Diário da República. News and Wikipedia do not count as a source.
+      placeholder: |
+        https://lex.ao/docs/...
+        Article 21, page 3 (artigo ou página)
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else?
+      description: Mais alguma coisa? For example, the day the new value starts to count.

@@ -1,3 +1,5 @@
+import { readFileSync } from 'node:fs';
+
 import { describe, expect, it } from 'vitest';
 
 import { SOURCE_KINDS, expectedHolidaysByYear, sources } from '../src';
@@ -54,6 +56,15 @@ describe('sources', () => {
     const named = sources.items.filter(({ title }) => title.startsWith(`${name} `));
     expect(named).not.toEqual([]);
     expect(sources.items.filter((source) => source.kind === kind)).toEqual(named);
+  });
+
+  it('has the same ids and titles in sources.md', () => {
+    const table = readFileSync(new URL('../sources.md', import.meta.url), 'utf8');
+    const rows = [...table.matchAll(/^\| `(.+?)` \| (.+?) \|/gm)].map(([, id, title]) => [
+      id,
+      title,
+    ]);
+    expect(rows).toEqual(sources.items.map(({ id, title }) => [id, title]));
   });
 
   it('is fully used by the datasets', () => {

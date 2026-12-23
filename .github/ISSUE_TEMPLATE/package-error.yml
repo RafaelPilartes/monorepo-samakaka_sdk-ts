@@ -1,0 +1,50 @@
+name: Error in the package
+description: A function that fails or gives the wrong answer. (Um erro no pacote.)
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        You can write in Portuguese or English. Podes escrever em português.
+
+        For a security problem, [report it in private](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/security/advisories/new) instead.
+  - type: input
+    id: version
+    attributes:
+      label: Version of samakaka
+      description: Versão do pacote.
+      placeholder: 0.2.0
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Where does it run?
+      description: Onde corre? Node, browser or bundler, with the version.
+      placeholder: Node 24, Vite 8
+    validations:
+      required: true
+  - type: textarea
+    id: code
+    attributes:
+      label: The shortest code that shows it
+      description: >-
+        O código mais curto que mostra o erro. Do not use a real IBAN, identity card, tax number or phone
+        number.
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: actual
+    attributes:
+      label: What happens?
+      description: O que acontece? The answer or the whole error message.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+      description: O que esperavas?
+    validations:
+      required: true
