@@ -28,6 +28,8 @@ export function createClient(options: ClientOptions): SamakakaClient {
     getSource: (id) => get(['sources', id]),
     listLatestExchangeRates: (filter) => get(['exchange-rates', 'latest'], filter),
     listExchangeRates: (filter) => get(['exchange-rates'], { ...filter }),
+    listIndicators: () => get(['indicators']),
+    listObservations: (id) => get(['indicators', id, 'observations']),
     createCorrection: (correction) => post(['corrections'], correction),
   };
 }

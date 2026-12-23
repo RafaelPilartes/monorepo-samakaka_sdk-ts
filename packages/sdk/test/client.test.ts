@@ -119,6 +119,12 @@ const calls: Record<
     '/v1/exchange-rates',
     'institution=BNA&currency=USD&from=2026-12-01&to=2026-12-22',
   ],
+  listIndicators: [(client) => client.listIndicators(), '/v1/indicators', ''],
+  listObservations: [
+    (client) => client.listObservations('luibor-3m'),
+    '/v1/indicators/{id}/observations',
+    '',
+  ],
   createCorrection: [(client) => client.createCorrection(correction), '/v1/corrections', ''],
 };
 

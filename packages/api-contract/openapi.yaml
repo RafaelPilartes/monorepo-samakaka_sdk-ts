@@ -1308,8 +1308,8 @@ paths:
       operationId: listIndicators
       tags:
         - Indicators
-      summary: Economic indicators, such as those of the INE
-      x-stability: draft
+      summary: Economic indicators, each with its latest value
+      description: The BNA rate and the LUIBOR of each maturity, read from the page of the BNA. An indicator with `isStale` may already have a newer value.
       parameters:
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -1339,7 +1339,7 @@ paths:
                     items:
                       $ref: '#/components/schemas/Indicator'
                   meta:
-                    $ref: '#/components/schemas/LiveMeta'
+                    $ref: '#/components/schemas/IndicatorsMeta'
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
@@ -1358,13 +1358,15 @@ paths:
       tags:
         - Indicators
       summary: Values of an indicator, oldest first
-      x-stability: draft
+      description: One value for each day on which the BNA changed it. The BNA only shows the current value, so there is nothing from before the readings started.
       parameters:
         - name: id
           in: path
           required: true
+          description: The `id` of one of the indicators in the list.
+          example: luibor-3m
           schema:
-            title: Indicator id
+            title: Indicator
             type: string
         - $ref: '#/components/parameters/IfNoneMatch'
       responses:
@@ -1394,7 +1396,7 @@ paths:
                     items:
                       $ref: '#/components/schemas/Observation'
                   meta:
-                    $ref: '#/components/schemas/LiveMeta'
+                    $ref: '#/components/schemas/IndicatorsMeta'
         '304':
           $ref: '#/components/responses/NotModified'
         '400':
@@ -2581,40 +2583,92 @@ components:
       required:
         - id
         - name
+        - issuer
         - unit
         - frequency
-        - sourceIds
+        - latest
+        - isStale
       properties:
         id:
           type: string
+          description: Stable.
         name:
           type: string
+        issuer:
+          type: string
+          description: Who publishes it.
         unit:
           type: string
+          enum:
+            - percent
         frequency:
           type: string
+          description: How often a new value is expected. `irregular` is when there is a decision, and not a calendar.
           enum:
+            - daily
             - monthly
             - quarterly
             - yearly
-        sourceIds:
-          type: array
-          items:
-            type: string
+            - irregular
+        latest:
+          description: '`null` until the first reading.'
+          oneOf:
+            - $ref: '#/components/schemas/Observation'
+            - type: 'null'
+        isStale:
+          type: boolean
+          description: 'There may be a newer value: the source could not be read when it should have been.'
+      examples:
+        - id: luibor-3m
+          name: LUIBOR a 3 meses
+          issuer: Banco Nacional de Angola
+          unit: percent
+          frequency: daily
+          latest:
+            period: 2026-12-22
+            value: '16.07'
+            sourceUrl: https://www.bna.ao/service/rest/generic/sharepoint/v2/search
+            readAt: 2026-12-23T13:44:46.000Z
+          isStale: false
     Observation:
       type: object
       required:
         - period
         - value
+        - sourceUrl
+        - readAt
       properties:
         period:
           type: string
-          description: YYYY, YYYY-MM or YYYY-Qn, depending on the frequency.
-          pattern: ^\d{4}(-(0[1-9]|1[0-2]|Q[1-4]))?$
+          description: YYYY-MM-DD, YYYY-MM, YYYY-Qn or YYYY, depending on the frequency. The BNA does not say the day of the BNA rate or of the LUIBOR, so it is the day on which it last changed the value in its page.
+          pattern: ^\d{4}(-(0[1-9]|1[0-2]|Q[1-4])|-(0[1-9]|1[0-2])-(0[1-9]|[12]\d|3[01]))?$
         value:
           type: string
           description: Exact decimal written as text. May be negative.
           pattern: ^-?\d+(\.\d+)?$
+        sourceUrl:
+          type: string
+          format: uri
+          description: Address that gave the value. It may be the service behind the page.
+        readAt:
+          type: string
+          format: date-time
+          description: Last time the source showed this value.
+    IndicatorsMeta:
+      type: object
+      required:
+        - updatedAt
+        - isStale
+      properties:
+        updatedAt:
+          type:
+            - string
+            - 'null'
+          format: date-time
+          description: Latest reading among these values; `null` without values.
+        isStale:
+          type: boolean
+          description: There may be newer values.
     Security:
       type: object
       required:

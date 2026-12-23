@@ -30,6 +30,7 @@ import type {
   ExchangeRatesFilter,
   ExchangeRatesMeta,
 } from './exchange-rate';
+import type { Indicator, IndicatorsMeta, Observation } from './indicator';
 
 type Reply<Data, Meta = DatasetMeta> = Promise<ApiResponse<Data, Meta>>;
 
@@ -63,6 +64,9 @@ export interface SamakakaClient {
     currency?: string;
   }): Reply<ExchangeRate[], ExchangeRatesMeta>;
   listExchangeRates(filter: ExchangeRatesFilter): Reply<ExchangeRate[], ExchangeRatesMeta>;
+  listIndicators(): Reply<Indicator[], IndicatorsMeta>;
+  /** Oldest first. */
+  listObservations(id: string): Reply<Observation[], IndicatorsMeta>;
   /** Sends an error in the data to be reviewed. Do not write personal data in it. */
   createCorrection(correction: CorrectionRequest): Promise<ApiReceipt<CorrectionReceipt>>;
 }
