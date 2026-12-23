@@ -2,7 +2,7 @@
 
 ## Report a problem
 
-Do not open a public issue. [Report it in private](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/security/advisories/new) on GitHub, where only you and the maintainer can read it. The same form is in the Security tab of the repository.
+Do not open a public issue. [Report it in private](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/security/advisories/new) on GitHub, where only you and the maintainer can read it.
 
 Write in Portuguese or English, and say:
 
