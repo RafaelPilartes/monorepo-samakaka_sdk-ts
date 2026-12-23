@@ -1,5 +1,7 @@
 # samakaka
 
+[Português](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/blob/main/packages/sdk/README.pt.md)
+
 Angola in your code: its territory, holidays, income tax and banks, and validators for IBAN, NIF, BI and phone numbers.
 
 ```ts

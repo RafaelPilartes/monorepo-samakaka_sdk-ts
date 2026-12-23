@@ -35,7 +35,7 @@ function run(code: string, context: object): unknown {
   return runInNewContext(name ? `var ${code.slice('const '.length)} ${name}` : code, context);
 }
 
-describe.each(['../README.md', '../../../README.md'])('%s', (path) => {
+describe.each(['../README.md', '../README.pt.md', '../../../README.md'])('%s', (path) => {
   const blocks = [...read(path).matchAll(/```ts\n(.*?)```/gs)].map(([, block = '']) => block);
 
   it.each(blocks)('has examples that give what they say:\n%s', (block) => {
@@ -53,9 +53,20 @@ describe.each(['../README.md', '../../../README.md'])('%s', (path) => {
   });
 });
 
-it('the README of the package lists every function', () => {
-  const [, table = ''] = /## What is included\n(.*?)\n## /s.exec(read('../README.md')) ?? [];
+it.each([
+  ['../README.md', /## What is included\n(.*?)\n## /s],
+  ['../README.pt.md', /## O que está incluído\n(.*?)\n## /s],
+])('%s lists every function', (path, section) => {
+  const [, table = ''] = section.exec(read(path)) ?? [];
   const listed = [...table.matchAll(/`(\w+)`/g)].map(([, name]) => name);
   const functions = Object.entries(sdk).filter(([, value]) => typeof value === 'function');
   expect(listed.toSorted()).toEqual(functions.map(([name]) => name).toSorted());
+});
+
+it('both languages have the same examples and as many sections', () => {
+  const [english, portuguese] = ['../README.md', '../README.pt.md'].map((path) => ({
+    blocks: read(path).match(/```.*?```/gs),
+    sections: read(path).match(/^#+ /gm),
+  }));
+  expect(portuguese).toEqual(english);
 });
