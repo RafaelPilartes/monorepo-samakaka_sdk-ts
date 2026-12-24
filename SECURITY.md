@@ -2,9 +2,12 @@
 
 ## Report a problem
 
-Do not open a public issue. [Report it in private](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/security/advisories/new) on GitHub, where only you and the maintainer can read it.
+Do not write the details in a public issue.
 
-Write in Portuguese or English, and say:
+- If the [Security tab](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/security) has the "Report a vulnerability" button, use it. Only you and the maintainer can read what you send.
+- If the button is not there yet, [open an issue](https://github.com/RafaelPilartes/monorepo-samakaka_sdk-ts/issues/new) that only says you found a security problem and asks for a private contact.
+
+In the private report, write in Portuguese or English, and say:
 
 - which version of the package you use;
 - what somebody could do with the problem;
@@ -14,7 +17,7 @@ Leave out real IBANs, identity cards and tax numbers. The [test vectors](package
 
 ## Which versions get fixes
 
-The latest one. The fix comes out as a new version, and the advisory says which versions have the problem.
+The latest one. The fix comes out as a new version, and the [changelog](CHANGELOG.md) says which versions have the problem.
 
 ## What to report here
 
